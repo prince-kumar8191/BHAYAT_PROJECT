@@ -1,9 +1,288 @@
-import React from "react";
-import { FaTrophy, FaAward, FaUserGraduate, FaMedal } from "react-icons/fa";
+
+import React, { useState } from "react";
+import { FaTrophy, FaAward, FaUserGraduate, FaMedal, FaCertificate, FaPlane } from "react-icons/fa";
+import logo from "../assets/logo.png";
+import { useNavigate } from "react-router-dom";
+import Footer from "./auth/Footer";
+
 
 function ScholarshipPage() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const goToScholarship = () => navigate("/scholarship");
+  const [showAwards, setShowAwards] = useState(false);
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
+  const role = localStorage.getItem("role");
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
+  const isCoordinator = localStorage.getItem("coordinatorLogin");
+  const goToHome = () => navigate("/");
+  const goToAbout = () => navigate("/about");
+  const goToOlympiads = () => navigate("/olympiads");
+  const goToLogin = () => {
+    window.location.href = "/login";
+  };
+
+  const goToSignup = () => {
+    window.location.href = "/signup";
+  };
   return (
     <div className="bg-gray-50">
+      {/* {/NAVBAR/} */}
+      <nav className="bg-white/70 backdrop-blur-xl shadow-md sticky top-0 z-[999] relative border-b border-white/40">
+        <div className="flex justify-between items-center px-6 md:px-10 py-4">
+          {/* 🔥 LOGO + NAME */}
+          <div
+            className="flex items-center gap-3 cursor-pointer transition duration-300 hover:scale-105"
+            onClick={goToHome}
+          >
+            <img
+              src={logo}
+              alt="Bhayat Logo"
+              className="h-12 w-auto object-contain scale-[3.0] origin-left drop-shadow-md"
+            />
+          </div>
+
+          {/* RIGHT SIDE MENU */}
+          <div className="hidden md:flex items-center gap-6 font-semibold text-gray-800">
+            <a onClick={goToHome} className="nav-link hover:text-indigo-600 cursor-pointer">
+              Home
+            </a>
+
+            <a onClick={goToAbout} className="nav-link hover:text-indigo-600 cursor-pointer">
+              About
+            </a>
+
+            <div className="relative">
+              <button
+                onClick={() => setShowAwards(!showAwards)}
+                className="nav-link hover:text-indigo-600 cursor-pointer"
+              >
+                Awards
+              </button>
+
+              {showAwards && (
+                <div className="absolute top-12 left-0 glass shadow-2xl rounded-2xl p-3 w-56 z-50 animate-fadeUp">
+                  <button
+                    onClick={() => {
+                      navigate("/Student_Award");
+                      setShowAwards(false);
+                    }}
+                    className="block w-full text-left py-2 px-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-600 transition"
+                  >
+                    Student Awards and Recognition
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      navigate("/School_Award");
+                      setShowAwards(false);
+                    }}
+                    className="block w-full text-left py-2 px-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-600 transition"
+                  >
+                    School Awards and Recognition
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <a
+              onClick={() => navigate("/Criteria")}
+              className="nav-link hover:text-indigo-600 cursor-pointer"
+            >
+              Criteria
+            </a>
+
+            <a onClick={goToOlympiads} className="nav-link hover:text-indigo-600 cursor-pointer">
+              Olympiads
+            </a>
+
+            <a
+              onClick={goToScholarship}
+              className="nav-link hover:text-indigo-600 cursor-pointer"
+            >
+              Scholarship
+            </a>
+
+            {isLoggedIn ? (
+              <div className="flex items-center gap-4">
+                <span className="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full shadow-sm">
+                  👤 {user.name || role}
+                </span>
+
+                {/* 🔥 ROLE DASHBOARD */}
+                {role === "student" && (
+                  <button
+                    onClick={() => navigate("/Student_Dashboard")}
+                    className="border-2 border-indigo-500 text-indigo-500 px-5 py-2 rounded-full hover:bg-indigo-500 hover:text-white transition hover:scale-105"
+                  >
+                    📊 Dashboard
+                  </button>
+                )}
+
+                {role === "coordinator" && (
+                  <button
+                    onClick={() => navigate("/Coordinator_Dashboard")}
+                    className="border-2 border-indigo-500 text-indigo-500 px-5 py-2 rounded-full hover:bg-indigo-500 hover:text-white transition hover:scale-105"
+                  >
+                    📊 Dashboard
+                  </button>
+                )}
+
+                {role === "volunteer" && (
+                  <button
+                    onClick={() => navigate("/Volunteer_Dashboard")}
+                    className="border-2 border-indigo-500 text-indigo-500 px-5 py-2 rounded-full hover:bg-indigo-500 hover:text-white transition hover:scale-105"
+                  >
+                    📊 Dashboard
+                  </button>
+                )}
+
+                {role === "school" && (
+                  <button
+                    onClick={() => navigate("/School_Dashboard")}
+                    className="border-2 border-indigo-500 text-indigo-500 px-5 py-2 rounded-full hover:bg-indigo-500 hover:text-white transition hover:scale-105"
+                  >
+                    📊 Dashboard
+                  </button>
+                )}
+
+                {/* LOGOUT */}
+                <button
+                  onClick={() => {
+                    localStorage.clear();
+                    navigate("/login");
+                  }}
+                  className="border-2 border-red-500 text-red-500 px-5 py-2 rounded-full hover:bg-red-500 hover:text-white transition hover:scale-105"
+                >
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <>
+                <button
+                  onClick={goToLogin}
+                  className="border-2 border-indigo-500 text-indigo-500 px-5 py-2 rounded-full hover:bg-indigo-500 hover:text-white transition hover:scale-105"
+                >
+                  Login
+                </button>
+
+                <button
+                  onClick={goToSignup}
+                  className="bg-indigo-600 text-white px-5 py-2 rounded-full hover:bg-indigo-700 transition hover:scale-105 animate-glow"
+                >
+                  Sign Up
+                </button>
+              </>
+            )}
+          </div>
+
+          {/* MOBILE MENU BUTTON */}
+          <button
+            className="md:hidden text-3xl text-indigo-700 hover:scale-110 transition"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            ☰
+          </button>
+        </div>
+
+        {/* MOBILE MENU */}
+        {menuOpen && (
+          <div className="md:hidden flex flex-col gap-4 px-6 pb-6 font-semibold bg-white/90 backdrop-blur-xl animate-fadeUp">
+            <a onClick={goToHome} className="cursor-pointer hover:text-indigo-600 transition">
+              Home
+            </a>
+            <a
+              onClick={goToOlympiads}
+              className="cursor-pointer hover:text-indigo-600 transition"
+            >
+              Olympiads
+            </a>
+            <a
+              onClick={goToScholarship}
+              className="cursor-pointer hover:text-indigo-600 transition"
+            >
+              Scholarship
+            </a>
+            <a onClick={goToAbout} className="cursor-pointer hover:text-indigo-600 transition">
+              About
+            </a>
+
+            <div>
+              <button onClick={() => setShowAwards(!showAwards)} className="hover:text-indigo-600 transition">
+                Awards
+              </button>
+
+              {showAwards && (
+                <div className="ml-4 mt-2 flex flex-col gap-2 animate-fadeUp">
+                  <button onClick={() => navigate("/Student_Award")} className="text-left hover:text-indigo-600">
+                    Student Awards and Recognition
+                  </button>
+                  <button onClick={() => navigate("/School_Award")} className="text-left hover:text-indigo-600">
+                    School Awards and Recognition
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <a onClick={() => navigate("/Criteria")} className="hover:text-indigo-600 transition">
+              Criteria
+            </a>
+
+            {isLoggedIn ? (
+              <>
+                <span className="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full w-fit">
+                  👤 {user.name || role}
+                </span>
+
+                {/* DASHBOARD */}
+                {role === "student" && (
+                  <button onClick={() => navigate("/Student_Dashboard")} className="text-left hover:text-indigo-600">
+                    Dashboard
+                  </button>
+                )}
+
+                {role === "coordinator" && (
+                  <button onClick={() => navigate("/Coordinator_Dashboard")} className="text-left hover:text-indigo-600">
+                    Dashboard
+                  </button>
+                )}
+
+                {role === "volunteer" && (
+                  <button onClick={() => navigate("/Volunteer_Dashboard")} className="text-left hover:text-indigo-600">
+                    Dashboard
+                  </button>
+                )}
+
+                {role === "school" && (
+                  <button onClick={() => navigate("/School_Dashboard")} className="text-left hover:text-indigo-600">
+                    Dashboard
+                  </button>
+                )}
+
+                {/* LOGOUT */}
+                <button
+                  onClick={() => {
+                    localStorage.clear();
+                    navigate("/login");
+                  }}
+                  className="text-red-500 text-left"
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <button onClick={goToLogin} className="text-left hover:text-indigo-600">
+                  Login
+                </button>
+                <button onClick={goToSignup} className="text-left hover:text-indigo-600">
+                  Sign Up
+                </button>
+              </>
+            )}
+          </div>
+        )}
+      </nav>
 
       {/* HERO */}
       <div className="relative h-[500px] flex items-center justify-center text-center text-white">
@@ -155,7 +434,7 @@ function ScholarshipPage() {
           </div>
 
           <div className="bg-white p-6 rounded-xl shadow flex items-center gap-4">
-            <FaMedal className="text-3xl text-purple-500" />
+            <FaCertificate className="text-3xl text-purple-500" />
             Citation Certificate
           </div>
 
@@ -164,8 +443,14 @@ function ScholarshipPage() {
             JEE / NEET Preparation Support
           </div>
 
-          <div className="bg-white p-6 rounded-xl shadow">
+          <div className="bg-white p-6 rounded-xl shadow flex items-center gap-4">
+            <FaPlane className="text-3xl text-red-500" />
             National Tour for 26 National Top Achievers
+          </div>
+
+          <div className="bg-white p-6 rounded-xl shadow flex items-center gap-4">
+            <FaMedal className="text-3xl text-indigo-500" />
+            Medals for Toppers
           </div>
 
         </div>
@@ -209,10 +494,13 @@ function ScholarshipPage() {
           The winners of the National Academic Excellence Scholarship (NAES)
           2026–27 will be announced by the end of March 2027.
         </p>
-
       </div>
+      {/* FOOTER */}
+      <Footer />
 
     </div>
+
+
   );
 }
 

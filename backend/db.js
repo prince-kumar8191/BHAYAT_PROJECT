@@ -1,8 +1,8 @@
-// const mongoose = require("mongoose");
+const mongoose = require("mongoose");
 
-// // ⚠️ IMPORTANT:
-// // Password: Prince@12345
-// // @ ka encode = %40
+// ⚠️ IMPORTANT:
+// Password: Prince@12345
+// @ ka encode = %40
 
 // const MONGO_URI =
 //   "mongodb://localhost:27017/";

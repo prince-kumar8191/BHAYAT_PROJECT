@@ -1,485 +1,225 @@
-// import React from "react";
-// import { Link } from "react-router-dom";
-
-
-// export default function StudentDashboard() {
-//     return (
-//         <div className="bg-gray-100 font-sans h-screen flex">
-
-//             {/* SIDEBAR */}
-//             <div className="w-64 bg-gradient-to-b from-indigo-700 to-purple-700 text-white flex flex-col">
-
-//                 <div className="p-6 text-2xl font-bold border-b border-indigo-400">
-//                     Student Portal
-//                 </div>
-
-//                 <nav className="flex-1 p-4 space-y-2">
-
-//                     <a className="block p-3 rounded-lg bg-white text-indigo-700 font-semibold">
-//                         🏠 Dashboard
-//                     </a>
-
-//                     <Link
-//                         to="/StudentProfile"
-//                         className="block p-3 rounded-lg hover:bg-indigo-600 transition cursor-pointer"
-//                     >
-//                         👤 My Profile
-//                     </Link>
-
-
-
-//                     <Link 
-//                         to="/ExamInstructions"                   
-//                     className="block p-3 rounded-lg hover:bg-indigo-600 transition cursor-pointer">
-//                         🧪 My Exams
-//                     </Link>
-
-//                     <a className="block p-3 rounded-lg hover:bg-indigo-600 transition cursor-pointer">
-//                         📝 Mock Tests
-//                     </a>
-
-//                     <a className="block p-3 rounded-lg hover:bg-indigo-600 transition cursor-pointer">
-//                         📚  PYQ
-//                     </a>
-
-//                     <a className="block p-3 rounded-lg hover:bg-indigo-600 transition cursor-pointer">
-//                         📊 Results
-//                     </a>
-
-//                     <a className="block p-3 rounded-lg hover:bg-indigo-600 transition cursor-pointer">
-//                         🏆 Certificates
-//                     </a>
-
-//                 </nav>
-//             </div>
-
-//             {/* MAIN AREA */}
-//             <div className="flex-1 flex flex-col">
-
-//                 {/* TOPBAR */}
-//                 <div className="bg-white shadow p-4 flex justify-between items-center">
-
-//                     <input
-//                         type="text"
-//                         placeholder="Search exams..."
-//                         className="border px-4 py-2 rounded-lg w-72"
-//                     />
-
-//                     <div className="flex items-center gap-4">
-//                         <button className="text-xl">🔔</button>
-
-//                         <img
-//                             src="https://i.pravatar.cc/40"
-//                             alt="profile"
-//                             className="rounded-full"
-//                         />
-//                     </div>
-
-//                 </div>
-
-//                 {/* CONTENT */}
-//                 <div className="p-8 overflow-y-auto">
-
-//                     <h1 className="text-3xl font-bold mb-6 text-gray-700">
-//                         Welcome Student
-//                     </h1>
-
-//                     {/* DASHBOARD CARDS */}
-//                     <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-
-//                         <div className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white p-6 rounded-xl shadow hover:scale-105 transition">
-//                             <p>Registered Exams</p>
-//                             <h2 className="text-3xl font-bold mt-2">00</h2>
-//                         </div>
-
-//                         <div className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white p-6 rounded-xl shadow hover:scale-105 transition">
-//                             <p>Mock Tests Completed</p>
-//                             <h2 className="text-3xl font-bold mt-2">00</h2>
-//                         </div>
-
-//                         <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white p-6 rounded-xl shadow hover:scale-105 transition">
-//                             <p>Best Score</p>
-//                             <h2 className="text-3xl font-bold mt-2">00%</h2>
-//                         </div>
-
-//                         <div className="bg-gradient-to-r from-pink-500 to-red-500 text-white p-6 rounded-xl shadow hover:scale-105 transition">
-//                             <p>Certificates Earned</p>
-//                             <h2 className="text-3xl font-bold mt-2">00</h2>
-//                         </div>
-
-//                     </div>
-
-
-//                     {/* QUICK ACTIONS */}
-//                     <div className="grid md:grid-cols-4 gap-6 mb-10">
-
-//                         <button className="bg-white shadow rounded-xl p-6 hover:shadow-lg transition text-center">
-//                             <h3 className="text-xl font-bold text-indigo-600 mb-2">
-//                                 Start Mock Test
-//                             </h3>
-//                             <p className="text-gray-500">Practice before exam</p>
-//                         </button>
-
-//                         <button className="bg-white shadow rounded-xl p-6 hover:shadow-lg transition text-center">
-//                             <h3 className="text-xl font-bold text-indigo-600 mb-2">
-//                                 View Exams
-//                             </h3>
-//                             <p className="text-gray-500">Check upcoming exams</p>
-//                         </button>
-
-//                         <button className="bg-white shadow rounded-xl p-6 hover:shadow-lg transition text-center">
-//                             <h3 className="text-xl font-bold text-indigo-600 mb-2">
-//                                 View Results
-//                             </h3>
-//                             <p className="text-gray-500">Check exam results</p>
-//                         </button>
-
-//                         <button className="bg-white shadow rounded-xl p-6 hover:shadow-lg transition text-center">
-//                             <h3 className="text-xl font-bold text-indigo-600 mb-2">
-//                                 Download Certificate
-//                             </h3>
-//                             <p className="text-gray-500">Get your certificates</p>
-//                         </button>
-
-//                     </div>
-
-
-//                     {/* EXAMS TABLE */}
-//                     <div className="bg-white p-6 rounded-xl shadow">
-
-//                         <div className="flex justify-between items-center mb-4">
-//                             <h3 className="text-xl font-bold">Upcoming Exams</h3>
-//                         </div>
-
-//                         <table className="w-full">
-
-//                             <thead className="border-b text-gray-500">
-
-//                                 <tr>
-//                                     <th className="text-left py-2">Exam</th>
-//                                     <th className="text-left">Subject</th>
-//                                     <th className="text-left">Date</th>
-//                                     <th className="text-left">Action</th>
-//                                 </tr>
-
-//                             </thead>
-
-//                             <tbody>
-
-//                                 <tr className="border-b hover:bg-gray-50">
-
-//                                     <td className="py-3">Olympiad 2026</td>
-//                                     <td>Mathematics</td>
-//                                     <td>15 March 2026</td>
-
-//                                     <td>
-//                                         <button className="bg-indigo-600 text-white px-3 py-1 rounded">
-//                                             Start
-//                                         </button>
-//                                     </td>
-
-//                                 </tr>
-
-//                                 <tr>
-
-//                                     <td className="py-3">Olympiad 2026</td>
-//                                     <td>Science</td>
-//                                     <td>18 March 2026</td>
-
-//                                     <td>
-//                                         <button className="bg-gray-400 text-white px-3 py-1 rounded">
-//                                             Locked
-//                                         </button>
-//                                     </td>
-
-//                                 </tr>
-
-//                             </tbody>
-
-//                         </table>
-
-//                     </div>
-
-//                 </div>
-
-//             </div>
-
-//         </div>
-//     );
-// }
-
-
-
-
-
-
-
-
-
-
-import React from "react";
 import { Link } from "react-router-dom";
+import { useState } from "react";
+import {
+    FaUser, FaBook, FaChartBar, FaMoneyBill, FaSignOutAlt,
+    FaClipboardList, FaCertificate, FaBars, FaTimes,
+    FaBell, FaSearch
+} from "react-icons/fa";
 
 export default function StudentDashboard() {
 
-    // Get student data safely from localStorage
-    const studentData = JSON.parse(localStorage.getItem("student") || "{}");
-    const name = studentData?.name || "Student";
-     const StudentId = studentData?.StudentId || "StudentId";
+    const [menuOpen, setMenuOpen] = useState(false);
 
-    // Profile photo logic:
-    // - If student uploaded photo → use it
-    // - If not → generic default avatar
+    const studentData = JSON.parse(localStorage.getItem("student") || "{}");
+
+    const name = studentData?.name || "Student";
+
+    // 🔥 FIX HERE (IMPORTANT)
+    const StudentId =
+        studentData?.StudentId ||
+        studentData?.studentId ||
+        localStorage.getItem("studentId") ||
+        "";
+
     const profilePhoto = studentData?.photo
         ? studentData.photo
-        : "https://www.w3schools.com/howto/img_avatar.png"; // generic default avatar
+        : "https://www.w3schools.com/howto/img_avatar.png";
 
     return (
-        <div className="bg-gray-100 font-sans h-screen flex">
+        <div className="min-h-screen flex bg-gradient-to-br from-[#0f0c29] via-[#1a0b2e] to-[#090014] text-white relative overflow-hidden">
+
+            {/* Glow */}
+            <div className="absolute w-[400px] h-[400px] bg-pink-500/30 blur-[120px] top-[-100px] left-[-100px]"></div>
+            <div className="absolute w-[400px] h-[400px] bg-blue-500/30 blur-[120px] bottom-[-100px] right-[-100px]"></div>
 
             {/* SIDEBAR */}
-            <div className="w-64 bg-gradient-to-b from-indigo-700 to-purple-700 text-white flex flex-col">
+            <div className={`fixed md:relative top-0 left-0 h-full w-64 bg-white/10 backdrop-blur-2xl border-r border-white/20 z-50 transform transition-transform duration-300
+            ${menuOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}>
 
-                <div className="p-6 text-2xl font-bold border-b border-indigo-400">
-                    Student Portal
+                <div className="p-6 text-2xl font-bold border-b border-white/20 flex justify-between items-center">
+                    🎓 Portal
+                    <button onClick={() => setMenuOpen(false)} className="md:hidden text-xl">
+                        <FaTimes />
+                    </button>
                 </div>
 
-                <nav className="flex-1 p-4 space-y-2">
+                <nav className="p-4 space-y-2 text-sm">
 
-                    <a className="block p-3 rounded-lg bg-white text-indigo-700 font-semibold">
+                    <a className="flex items-center gap-3 p-3 rounded-xl bg-gradient-to-r from-pink-500/30 to-blue-500/30">
                         🏠 Dashboard
                     </a>
 
-                    <Link
-                        to="/StudentProfile"
-                        className="block p-3 rounded-lg hover:bg-indigo-600 transition cursor-pointer"
-                    >
-                        👤 My Profile
-                    </Link>
-                  
-
-                  <Link
-                        to="/ExamInstructions"
-                        className="block p-3 rounded-lg hover:bg-indigo-600 transition cursor-pointer"
-                    >
-                        🧪 My Exams
+                    <Link to="/StudentProfile" className="flex items-center gap-3 p-3 rounded-xl hover:bg-pink-500/20">
+                        <FaUser className="text-pink-400 text-lg" /> My Profile
                     </Link>
 
-                    
+                    <Link to="/ExamInstructions" className="flex items-center gap-3 p-3 rounded-xl hover:bg-blue-500/20">
+                        <FaBook className="text-blue-400 text-lg" /> Olympiad Exams
+                    </Link>
 
-                    <a className="block p-3 rounded-lg hover:bg-indigo-600 transition cursor-pointer">
+                    <Link to="/MockStart" className="flex items-center gap-3 p-3 rounded-xl hover:bg-purple-500/20">
                         📝 Mock Tests
-                    </a>
-
-                    <a className="block p-3 rounded-lg hover:bg-indigo-600 transition cursor-pointer">
-                        📚 PYQ
-                    </a>
-
-                      <Link
-                        to="/register"
-                        className="block p-3 rounded-lg hover:bg-indigo-600 transition cursor-pointer"
-                    >
-                       🎯 Register Now 
                     </Link>
 
-
-                    <a className="block p-3 rounded-lg hover:bg-indigo-600 transition cursor-pointer">
-                        📊 Results
+                    <a className="flex items-center gap-3 p-3 rounded-xl hover:bg-pink-500/20">
+                        <FaClipboardList className="text-purple-400 text-lg" /> PYQ
                     </a>
 
-                    <a className="block p-3 rounded-lg hover:bg-indigo-600 transition cursor-pointer">
-                        🏆 Certificates
+                    <Link to="/register" className="flex items-center gap-3 p-3 rounded-xl hover:bg-blue-500/20">
+                        🎯 Register Now
+                    </Link>
+
+                    <a className="flex items-center gap-3 p-3 rounded-xl hover:bg-green-500/20">
+                        <FaChartBar className="text-green-400 text-lg" /> Results
                     </a>
 
-                    <Link
-                        to="/BenefitPay"
-                        className="block p-3 rounded-lg hover:bg-indigo-600 transition cursor-pointer">
-                        Benefit and Pay
+                    <Link to={`/SkillExamLogin`} className="flex items-center gap-3 p-3 rounded-xl hover:bg-purple-500/20">
+                        🧠 Skill Test Login
                     </Link>
 
-                    <Link
-                        to="/StudentRefer"
-                        className="block p-3 rounded-lg hover:bg-indigo-600 transition cursor-pointer">
-                        Referral Points and Refer
+                    <Link to={`/Skill_Result/${StudentId}`} className="flex items-center gap-3 p-3 rounded-xl hover:bg-blue-500/20">
+                        📊 Skill Test Result
                     </Link>
 
-                    {/* LOGOUT BUTTON */}
+                    <Link to="/Student_paid_unpaid" className="flex items-center gap-3 p-3 rounded-xl hover:bg-yellow-500/20">
+                        <FaMoneyBill className="text-yellow-400 text-lg" /> Payment Status
+                    </Link>
+
+                    <Link to="/BenefitPay" className="flex items-center gap-3 p-3 rounded-xl hover:bg-pink-500/20">
+                        💰 Benefit and Pay
+                    </Link>
+
+                    <Link to="/StudentRefer" className="flex items-center gap-3 p-3 rounded-xl hover:bg-blue-500/20">
+                        🤝 Referral
+                    </Link>
+
                     <button
                         onClick={() => {
                             localStorage.clear();
                             window.location.href = "/login";
                         }}
-                        className="flex items-center gap-3 p-4 hover:bg-red-500 rounded-lg mt-2"
+                        className="flex items-center gap-3 w-full text-left p-3 rounded-xl bg-red-500/20 hover:bg-red-500/40"
                     >
-                        Logout
+                        <FaSignOutAlt className="text-red-400 text-lg" /> Logout
                     </button>
-
 
                 </nav>
             </div>
 
-            {/* MAIN AREA */}
+            {/* Overlay */}
+            {menuOpen && (
+                <div
+                    className="fixed inset-0 bg-black/50 z-40 md:hidden"
+                    onClick={() => setMenuOpen(false)}
+                />
+            )}
+
+            {/* MAIN */}
             <div className="flex-1 flex flex-col">
 
                 {/* TOPBAR */}
-                <div className="bg-white shadow p-4 flex justify-between items-center">
+                <div className="flex justify-between items-center p-4 border-b border-white/20 bg-white/10 backdrop-blur-xl">
 
-                    <input
-                        type="text"
-                        placeholder="Search exams..."
-                        className="border px-4 py-2 rounded-lg w-72"
-                    />
+                    <button onClick={() => setMenuOpen(true)} className="text-xl md:hidden">
+                        <FaBars />
+                    </button>
 
-
-                    <div className="flex items-center gap-4">
-                        <button className="text-xl">🔔</button>
-
-
-                        <div className="text-right">
-
-                <p className="text-sm text-gray-500">Student ID</p>
-                <p className="font-bold text-indigo-600">{StudentId}</p>
-            </div>
-
-                        {/* Profile Photo */}
-                        <img
-                            src={profilePhoto}
-                            alt="profile"
-                            className="w-10 h-10 rounded-full object-cover border-2 border-indigo-500"
+                    <div className="hidden md:flex items-center bg-white/10 px-4 py-2 rounded-xl border border-white/20">
+                        <FaSearch className="mr-2 text-pink-300 text-lg" />
+                        <input
+                            type="text"
+                            placeholder="Search exams..."
+                            className="bg-transparent outline-none text-sm"
                         />
                     </div>
 
+                    <div className="flex items-center gap-4">
+
+                        <FaBell className="text-lg text-blue-300" />
+
+                        <div className="text-right">
+                            <p className="text-xs opacity-70">Student ID</p>
+                            <p className="font-bold text-pink-400">{StudentId || "N/A"}</p>
+                        </div>
+
+                        <img
+                            src={profilePhoto}
+                            alt="profile"
+                            className="w-10 h-10 rounded-full border-2 border-pink-400"
+                        />
+                    </div>
                 </div>
 
                 {/* CONTENT */}
-                <div className="p-8 overflow-y-auto">
+                <div className="p-4 md:p-8">
 
-                    {/* NAME SHOW HERE */}
-                    <h1 className="text-3xl font-bold mb-6 text-gray-700">
-                        Welcome {name}
+                    <h1 className="text-2xl md:text-3xl font-bold mb-6">
+                        Welcome <span className="text-pink-400">{name}</span>
                     </h1>
 
-                    {/* DASHBOARD CARDS */}
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-
-                        <div className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white p-6 rounded-xl shadow hover:scale-105 transition">
-                            <p>Registered Exams</p>
-                            <h2 className="text-3xl font-bold mt-2">00</h2>
-                        </div>
-
-                        <div className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white p-6 rounded-xl shadow hover:scale-105 transition">
-                            <p>Mock Tests Completed</p>
-                            <h2 className="text-3xl font-bold mt-2">00</h2>
-                        </div>
-
-                        <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white p-6 rounded-xl shadow hover:scale-105 transition">
-                            <p>Best Score</p>
-                            <h2 className="text-3xl font-bold mt-2">00%</h2>
-                        </div>
-
-                        <div className="bg-gradient-to-r from-pink-500 to-red-500 text-white p-6 rounded-xl shadow hover:scale-105 transition">
-                            <p>Certificates Earned</p>
-                            <h2 className="text-3xl font-bold mt-2">00</h2>
-                        </div>
-
+                    {/* TOP CARDS */}
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                        {[
+                            { title: "Registered Exams", value: "00" },
+                            { title: "Mock Tests Completed", value: "00" },
+                            { title: "Best Score", value: "00%" },
+                            { title: "Certificates Earned", value: "00" }
+                        ].map((card, i) => (
+                            <div key={i} className="bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-center hover:scale-105 transition h-[100px] flex flex-col justify-center">
+                                <p className="text-xs opacity-70">{card.title}</p>
+                                <h2 className="text-xl md:text-2xl font-bold text-blue-300">{card.value}</h2>
+                            </div>
+                        ))}
                     </div>
 
-                    {/* QUICK ACTIONS */}
-                    <div className="grid md:grid-cols-4 gap-6 mb-10">
+                    {/* ACTIONS */}
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
 
-                        <button className="bg-white shadow rounded-xl p-6 hover:shadow-lg transition text-center">
-                            
-                            <Link
-                             to="/Admitcard"
-                            className="text-xl font-bold text-indigo-600 mb-2">
-                                Admit Card 
-                            </Link>
-                            <p className="text-gray-500">Download Admit Card </p>
-                        </button>
-
-                        <button className="bg-white shadow rounded-xl p-6 hover:shadow-lg transition text-center">
-                            <h3 className="text-xl font-bold text-indigo-600 mb-2">
-                                View Exams
-                            </h3>
-                            <p className="text-gray-500">Check upcoming exams</p>
-                        </button>
-
-                        <button className="bg-white shadow rounded-xl p-6 hover:shadow-lg transition text-center">
-                            <h3 className="text-xl font-bold text-indigo-600 mb-2">
-                                View Results
-                            </h3>
-                            <p className="text-gray-500">Check exam results</p>
-                        </button>
-
-                        <button className="bg-white shadow rounded-xl p-6 hover:shadow-lg transition text-center">
-                            <h3 className="text-xl font-bold text-indigo-600 mb-2">
-                                Download Certificate
-                            </h3>
-                            <p className="text-gray-500">Get your certificates</p>
-                        </button>
-
-                    </div>
-
-                    {/* EXAMS TABLE */}
-                    <div className="bg-white p-6 rounded-xl shadow">
-
-                        <div className="flex justify-between items-center mb-4">
-                            <h3 className="text-xl font-bold">Upcoming Exams</h3>
+                        <div className="bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-center flex items-center justify-center h-[100px] hover:scale-105 transition">
+                            {StudentId ? (
+                                <Link to={`/Admitcard/${StudentId}`}>🎫 Admit Card</Link>
+                            ) : <p>Loading...</p>}
                         </div>
 
-                        <table className="w-full">
+                        <Link to="/view_exam">
+                            <div
+                                className="bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-center flex items-center justify-center h-[100px] hover:scale-105 transition cursor-pointer"
+                            >
+                                📅 View Exams
+                            </div>
+                        </Link>
 
-                            <thead className="border-b text-gray-500">
+                        <div className="bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-center flex items-center justify-center h-[100px] hover:scale-105 transition">
+                            {StudentId ? (
+                                <Link to={`/ResultPage/${StudentId}`}>📊 Results</Link>
+                            ) : <p>Loading...</p>}
+                        </div>
 
-                                <tr>
-                                    <th className="text-left py-2">Exam</th>
-                                    <th className="text-left">Subject</th>
-                                    <th className="text-left">Date</th>
-                                    <th className="text-left">Action</th>
-                                </tr>
+                        <div className="bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-center flex items-center justify-center h-[100px] hover:scale-105 transition">
+                            {StudentId ? (
+                                <Link to={`/Omr_View/${StudentId}`}>📝 OMR</Link>
+                            ) : <p>Loading...</p>}
+                        </div>
 
-                            </thead>
+                        <div className="bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-center flex items-center justify-center h-[100px] hover:scale-105 transition">
+                            {StudentId ? (
+                                <Link to={`/certificate/${StudentId}`} className="flex items-center gap-2 justify-center">
+                                    <FaCertificate className="text-yellow-400 text-2xl" />
+                                    <span>Certificate</span>
+                                </Link>
+                            ) : <p>Loading...</p>}
+                        </div>
 
-                            <tbody>
-
-                                <tr className="border-b hover:bg-gray-50">
-
-                                    <td className="py-3">Olympiad 2026</td>
-                                    <td>Mathematics</td>
-                                    <td>15 March 2026</td>
-
-                                    <td>
-                                        <button className="bg-indigo-600 text-white px-3 py-1 rounded">
-                                            Start
-                                        </button>
-                                    </td>
-
-                                </tr>
-
-                                <tr>
-
-                                    <td className="py-3">Olympiad 2026</td>
-                                    <td>Science</td>
-                                    <td>18 March 2026</td>
-
-                                    <td>
-                                        <button className="bg-gray-400 text-white px-3 py-1 rounded">
-                                            Locked
-                                        </button>
-                                    </td>
-
-                                </tr>
-
-                            </tbody>
-
-                        </table>
+                        <div className="bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-center flex items-center justify-center h-[100px] hover:scale-105 transition">
+                            {StudentId ? (
+                                <Link to={`/School_certificate/${StudentId}`}>🏅 Skill Certificate</Link>
+                            ) : <p>Loading...</p>}
+                        </div>
 
                     </div>
 
                 </div>
-
             </div>
-
         </div>
     );
 }
