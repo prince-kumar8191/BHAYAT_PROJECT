@@ -10,6 +10,8 @@ import { Navigate } from "react-router-dom";
 export default function BenefitPay() {
   const [status, setStatus] = useState(null);
   const studentId = localStorage.getItem("studentId");
+  console.log("Student ID:", studentId);
+  
 
   // 🔹 Load Razorpay script
   const loadRazorpay = () => {
@@ -90,12 +92,12 @@ export default function BenefitPay() {
 
     try {
       // 🔹 Create order
-      const res = await fetch("${import.meta.env.VITE_API_URL}/create-order", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/create-order`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ amount: 500 * 100 }) // amount in paise
+        body: JSON.stringify({ amount: 299 * 100 }) // amount in paise
       });
 
       const order = await res.json();
@@ -110,7 +112,8 @@ export default function BenefitPay() {
 
         handler: async function (response) {
           // 🔥 Update backend
-          await fetch("${import.meta.env.VITE_API_URL}/update-payment", {
+          console.log("StudentId =>", studentId);
+          await fetch(`${import.meta.env.VITE_API_URL}/update-payment`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json"
@@ -298,7 +301,7 @@ export default function BenefitPay() {
           <div className="flex justify-between items-center flex-wrap gap-4">
             <div>
               <p className="text-blue-100 text-sm">Registration Fee</p>
-              <h2 className="text-4xl font-extrabold text-white mt-1">₹500</h2>
+              <h2 className="text-4xl font-extrabold text-white mt-1">₹299</h2>
               <p className="text-pink-200 text-sm mt-2">
                 One-time payment for student premium access
               </p>
@@ -334,7 +337,7 @@ export default function BenefitPay() {
               e.currentTarget.style.boxShadow = "0 15px 35px rgba(59,130,246,0.35)";
             }}
           >
-            🚀 Pay ₹500 Now
+            🚀 Pay ₹299 Now
           </button>
         )}
 

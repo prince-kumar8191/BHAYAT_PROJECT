@@ -43,8 +43,9 @@ export default function ExamViewPage() {
                             <h2 className="text-xl font-bold text-blue-700">
                                 {exam.subject}
                             </h2>
-
-                           
+                            <h2 className="text-xl font-bold text-blue-700">
+                                Class {exam.class}
+                            </h2>                        
 
                             <div className="mt-3 space-y-2 text-gray-700">
 

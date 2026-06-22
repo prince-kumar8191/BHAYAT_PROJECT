@@ -50,41 +50,57 @@ export default function MembershipSignup() {
         }
     };
 
-    useEffect(() => {
-        if (form.pincode.length === 6) {
-            const fetchCity = async () => {
-                try {
-                    setLoadingCity(true);
+    const handlePincodeChange = async (e) => {
+        const pin = e.target.value.replace(/\D/g, "");
 
-                    const res = await axios.get(
-                        `https://api.postalpincode.in/pincode/${form.pincode}`
-                    );
+        setForm((prev) => ({
+            ...prev,
+            pincode: pin,
+        }));
 
-                    const postOffice = res.data?.[0]?.PostOffice?.[0];
-
-                    if (postOffice) {
-                        setForm(prev => ({
-                            ...prev,
-                            city: postOffice.District || "",
-                            state: postOffice.State || prev.state
-                        }));
-                    } else {
-                        setForm(prev => ({
-                            ...prev,
-                            city: ""
-                        }));
-                    }
-
-                } catch (err) {
-                    console.log("PINCODE ERROR:", err);
-                } finally {
-                    setLoadingCity(false);
-                }
-            };
-
-            fetchCity();
+        if (pin.length !== 6) {
+            setForm((prev) => ({
+                ...prev,
+                city: "",
+                state: "",
+            }));
+            return;
         }
-    }, [form.pincode]);
+
+        try {
+            setLoadingCity(true);
+
+            const res = await fetch("/data.json");
+            const json = await res.json();
+
+            const allData = json.Sheet1 || [];
+
+            const matched = allData.find(
+                (item) => String(item.Pincode) === pin
+            );
+
+            console.log("Matched:", matched);
+
+            if (matched) {
+                setForm((prev) => ({
+                    ...prev,
+                    city: matched.District || "",
+                    state: matched.State || "",
+                }));
+            } else {
+                setForm((prev) => ({
+                    ...prev,
+                    city: "",
+                    state: "",
+                }));
+            }
+
+        } catch (err) {
+            console.log("PINCODE ERROR:", err);
+        } finally {
+            setLoadingCity(false);
+        }
+    };
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -127,85 +143,43 @@ export default function MembershipSignup() {
             joiningDate: new Date().toISOString().split("T")[0]
         };
 
-    //     try {
-    //         await axios.post(
-    //             `${import.meta.env.VITE_API_URL}/api/membership/signup`,
-    //             payload,
-    //             {
-    //                 headers: {
-    //                     "Content-Type": "application/json"
-    //                 }
-    //             }
-    //         );
 
-    //         const { password, ...safeData } = payload;
-    //         localStorage.setItem("membership", JSON.stringify(safeData));
+        try {
+            const res = await axios.post(
+                `${import.meta.env.VITE_API_URL}/api/membership/signup`,
+                payload,
+                {
+                    headers: {
+                        "Content-Type": "application/json"
+                    }
+                }
+            );
 
-    //         alert("Membership Created Successfully");
+            alert(res.data.message);  // ✅ backend message
 
-    //         setForm({
-    //             bhayatId: "",
-    //             name: "",
-    //             roleType: "",
-    //             membershipType: "",
-    //             morcha: "",
-    //             field: "",
-    //             state: "",
-    //             pincode: "",
-    //             city: "",
-    //             email: "",
-    //             password: ""
-    //         });
+            const { password, ...safeData } = payload;
+            localStorage.setItem("membership", JSON.stringify(safeData));
 
-    //         generateId();
-    //         navigate("/membership_dashboard");
+            setForm({
+                bhayatId: "",
+                name: "",
+                roleType: "",
+                membershipType: "",
+                morcha: "",
+                field: "",
+                state: "",
+                pincode: "",
+                city: "",
+                email: "",
+                password: ""
+            });
 
-    //     } catch (err) {
-    //         console.log(err);
+            generateId();
 
-    //         if (err.response?.data?.message) {
-    //             alert(err.response.data.message);
-    //         } else {
-    //             alert("Error creating membership");
-    //         }
-    //     }
-    // };
-    try {
-    const res = await axios.post(
-        `${import.meta.env.VITE_API_URL}/api/membership/signup`,
-        payload,
-        {
-            headers: {
-                "Content-Type": "application/json"
-            }
-        }
-    );
+            navigate("/Waiting");   // 🔥 IMPORTANT (dashboard mat bhej)
 
-    alert(res.data.message);  // ✅ backend message
-
-    const { password, ...safeData } = payload;
-    localStorage.setItem("membership", JSON.stringify(safeData));
-
-    setForm({
-        bhayatId: "",
-        name: "",
-        roleType: "",
-        membershipType: "",
-        morcha: "",
-        field: "",
-        state: "",
-        pincode: "",
-        city: "",
-        email: "",
-        password: ""
-    });
-
-    generateId();
-
-    navigate("/Waiting");   // 🔥 IMPORTANT (dashboard mat bhej)
-
-} catch (err) {
-             console.log(err);
+        } catch (err) {
+            console.log(err);
 
             if (err.response?.data?.message) {
                 alert(err.response.data.message);
@@ -293,7 +267,13 @@ export default function MembershipSignup() {
                         </select>
 
                         <label>Pincode</label>
-                        <input name="pincode" onChange={handleChange} className="input" />
+                        <input
+                            name="pincode"
+                            value={form.pincode}
+                            maxLength="6"
+                            onChange={handlePincodeChange}
+                            className="input"
+                        />
 
                         <label>District</label>
                         <input value={loadingCity ? "Fetching..." : form.city} readOnly className="input" />

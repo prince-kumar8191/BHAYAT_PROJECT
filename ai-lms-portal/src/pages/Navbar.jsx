@@ -93,7 +93,7 @@ export default function Navbar({ isLoggedIn, user, role }) {
                   }}
                   className="block w-full text-left px-3 py-2 rounded-lg hover:bg-pink-500/10 transition text-white"
                 >
-                  🎓 Student Awards
+                  🎓 Student Awards Recognition
                 </button>
 
                 <button
@@ -103,7 +103,7 @@ export default function Navbar({ isLoggedIn, user, role }) {
                   }}
                   className="block w-full text-left px-3 py-2 rounded-lg hover:bg-pink-500/10 transition text-white"
                 >
-                  🏫 School Awards
+                  🏫 School Awards Recognition
                 </button>
               </motion.div>
             )}

@@ -24,50 +24,50 @@ function MembershipLogin() {
     };
 
     const handleSubmit = async (e) => {
-    e.preventDefault();
+        e.preventDefault();
 
-    try {
-        const res = await axios.post(
-            `${import.meta.env.VITE_API_URL}/api/membership/login`,
-            form,
-            {
-                headers: {
-                    "Content-Type": "application/json"
+        try {
+            const res = await axios.post(
+                `${import.meta.env.VITE_API_URL}/api/membership/login`,
+                form,
+                {
+                    headers: {
+                        "Content-Type": "application/json"
+                    }
                 }
+            );
+
+            alert(res.data.message);
+
+            if (res.data.success) {
+                const user = res.data.user || {};
+
+                // ✅ SAVE FULL USER
+                localStorage.setItem("membership", JSON.stringify(user));
+
+                // ✅ MOST IMPORTANT LINE (ye missing tha)
+                localStorage.setItem("membershipId", user.membershipId);
+
+                console.log("Saved ID:", user.membershipId); // debug
+
+                // login flags
+                localStorage.setItem("membershipLogin", "true");
+                localStorage.setItem("isLoggedIn", "true");
+                localStorage.setItem("role", "member");
+
+                navigate("/membership_dashboard");
             }
-        );
 
-        alert(res.data.message);
+        } catch (error) {
+            console.log(error);
 
-        if (res.data.success) {
-            const user = res.data.user || {};
-
-            // ✅ SAVE FULL USER
-            localStorage.setItem("membership", JSON.stringify(user));
-
-            // ✅ MOST IMPORTANT LINE (ye missing tha)
-            localStorage.setItem("membershipId", user.membershipId);
-
-            console.log("Saved ID:", user.membershipId); // debug
-
-            // login flags
-            localStorage.setItem("membershipLogin", "true");
-            localStorage.setItem("isLoggedIn", "true");
-            localStorage.setItem("role", "member");
-
-            navigate("/membership_dashboard");
+            if (error.response?.data?.message) {
+                alert(error.response.data.message);
+            } else {
+                alert("Server Error");
+            }
         }
-
-    } catch (error) {
-        console.log(error);
-
-        if (error.response?.data?.message) {
-            alert(error.response.data.message);
-        } else {
-            alert("Server Error");
-        }
-    }
-};
+    };
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 p-6">
@@ -110,6 +110,14 @@ function MembershipLogin() {
                                 className="bg-transparent outline-none w-full py-3 text-white placeholder-white/70"
                             />
                         </div>
+                        <p className="text-center mt-4">
+                            <a
+                                href="/forgot-password"
+                                className="text-blue-600 hover:underline"
+                            >
+                                Forgot Password?
+                            </a>
+                        </p>
                     </div>
 
                     <button

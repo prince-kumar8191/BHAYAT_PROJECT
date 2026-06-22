@@ -1,8 +1,8 @@
 import {
   FaEnvelope,
-  FaPhoneAlt,
-  FaMapMarkerAlt,
   FaFacebookF,
+  FaMapMarkerAlt,
+  FaPhoneAlt,
   FaYoutube,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
@@ -142,9 +142,9 @@ export default function Footer() {
                   Gallery
                 </Link>
               </li>
-               <li>
+              <li>
                 <Link to="/Decleration" className="hover:text-orange-400 transition">
-                 Disclaimer
+                  Disclaimer
                 </Link>
               </li>
             </ul>
@@ -165,7 +165,27 @@ export default function Footer() {
               <FaPhoneAlt className="shrink-0" />
               9711301699, 9250697640
             </p>
+
+
+
+
+
+            <div className="text-center md:text-left mt-6">
+              <a
+                href="/broucher/Olympiad Broucher.pdf"
+                download="Broucher.pdf"
+                className="inline-block bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-xl shadow-lg transition duration-300"
+              >
+                Download Broucher
+              </a>
+            </div>
+
+
           </div>
+
+
+
+
         </div>
 
         {/* =========================
@@ -211,7 +231,11 @@ export default function Footer() {
                 9711301699 <br />
                 9250697640
               </p>
+
+
             </div>
+
+
           </div>
         </div>
 
@@ -243,7 +267,7 @@ export default function Footer() {
 
         {/* BOTTOM */}
         <div >
-        <h2 className="text-xl font-semibold mt-6 pt-4 text-center text-white-400 text-sm sm:text-base">© 2026 BHAYAT. All Copyrights Reserved</h2>
+          <h2 className="text-xl font-semibold mt-6 pt-4 text-center text-white-400 text-sm sm:text-base">© 2026 BHAYAT. All Copyrights Reserved</h2>
         </div>
       </footer>
     </div>

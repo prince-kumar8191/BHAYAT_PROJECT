@@ -16,6 +16,14 @@ import logo from "../assets/logo.png";
 function Disclaimer() {
   const navigate = useNavigate();
 
+  useEffect(() => {
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "instant",
+  });
+}, []);
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [showAwards, setShowAwards] = useState(false);
 
@@ -469,12 +477,12 @@ function Disclaimer() {
           <div className="space-y-4 text-lg">
             <p className="flex items-center justify-center gap-3 text-gray-800 font-medium">
               <FaEnvelope className="text-indigo-600" />
-              support@bhayatolympiad.org
+              support@bhayat.org
             </p>
 
             <p className="flex items-center justify-center gap-3 text-gray-800 font-medium">
               <FaGlobe className="text-indigo-600" />
-              www.bhayatolympiad.org
+              www.olympiadbhayat.org
             </p>
           </div>
         </div>

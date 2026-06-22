@@ -49,25 +49,62 @@ function SchoolSignup() {
     });
   };
 
-  const handlePincodeChange = (e) => {
-    const pin = e.target.value;
+  const handlePincodeChange = async (e) => {
+    const value = e.target.value;
 
-    setForm(prev => ({ ...prev, pincode: pin }));
+    // only numbers allow
+    if (!/^\d*$/.test(value)) return;
 
-    if (pin.length === 6) {
-      fetch(`https://api.postalpincode.in/pincode/${pin}`)
-        .then(res => res.json())
-        .then(data => {
-          if (data[0].Status === "Success") {
-            setForm(prev => ({
-              ...prev,
-              district: data[0].PostOffice[0].District
-            }));
-          }
-        });
+    // update pincode
+    setForm((prev) => ({
+      ...prev,
+      pincode: value,
+    }));
+
+    // clear district/state if less than 6 digits
+    if (value.length < 6) {
+      setForm((prev) => ({
+        ...prev,
+        district: "",
+      }));
+      return;
+    }
+
+    try {
+      const res = await fetch("/data.json");
+
+      if (!res.ok) {
+        console.log("data.json not found");
+        return;
+      }
+
+      const data = await res.json();
+
+      const allData = data.Sheet1 || [];
+
+      const matched = allData.find(
+        (item) => String(item.Pincode) === value
+      );
+
+      console.log("Matched:", matched);
+
+      if (matched) {
+        setForm((prev) => ({
+          ...prev,
+          pincode: value,
+          district: matched.District || "",
+          state: matched.State || "",
+        }));
+      } else {
+        setForm((prev) => ({
+          ...prev,
+          district: "",
+        }));
+      }
+    } catch (error) {
+      console.error("Pincode Fetch Error:", error);
     }
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -105,7 +142,7 @@ function SchoolSignup() {
       localStorage.setItem("school_name", form.institutionName);
 
       console.log("Saved Code:", localStorage.getItem("school_code"));
-      console.log("Saved email",form.email)
+      console.log("Saved email", form.email)
 
       // 🔥 DASHBOARD
       navigate("/School_Dashboard", { state: schoolData });

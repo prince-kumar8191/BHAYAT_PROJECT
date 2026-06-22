@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaLaptopCode, FaBrain, FaChartLine, FaTrophy, FaCode, FaDesktop } from "react-icons/fa";
 import logo from "../../assets/logo.png";
@@ -8,6 +8,14 @@ export default function ComputerOlympiad() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  }, []);
+
   const goToScholarship = () => navigate("/scholarship");
   const [showAwards, setShowAwards] = useState(false);
   const isLoggedIn = localStorage.getItem("isLoggedIn");
@@ -273,7 +281,7 @@ export default function ComputerOlympiad() {
               and digital technologies.
             </p>
 
-            <Link to="/computer-mocktest">
+            <Link to="/signup/student_signup">
               <button className="bg-indigo-600 text-white px-8 py-3 rounded-full text-lg hover:scale-105 transition">
                 Start Mock Test
               </button>
@@ -379,7 +387,7 @@ export default function ComputerOlympiad() {
 
         <div className="text-center mt-12">
 
-          <Link to="/computer-mocktest">
+          <Link to="/signup/student_signup">
             <button className="bg-indigo-600 text-white px-10 py-3 text-lg rounded-full hover:scale-105 transition">
               Start Computer Mock Test
             </button>

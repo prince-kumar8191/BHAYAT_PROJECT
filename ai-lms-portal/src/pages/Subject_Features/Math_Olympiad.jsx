@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { FaCalculator, FaBrain, FaChartLine, FaBookOpen, FaTrophy, FaLaptopCode } from "react-icons/fa";
@@ -7,6 +7,14 @@ import logo from "../../assets/logo.png";
 
 export default function MathematicsOlympiad() {
   const navigate = useNavigate();
+  
+    useEffect(() => {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant",
+      });
+    }, []);
   const [showAwards, setShowAwards] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const goToScholarship = () => navigate("/scholarship");
@@ -277,7 +285,7 @@ export default function MathematicsOlympiad() {
               competitions.
             </p>
 
-            <Link to="/Math_Mock">
+            <Link to="/signup/student_signup">
               <button className="bg-indigo-600 text-white px-8 py-3 rounded-full text-lg hover:scale-105 transition">
                 Start Mock Test
               </button>
@@ -383,7 +391,7 @@ export default function MathematicsOlympiad() {
 
         <div className="text-center mt-12">
 
-          <Link to="/Math_Mock">
+          <Link to="/signup/student_signup">
             <button className="bg-indigo-600 text-white px-10 py-3 text-lg rounded-full hover:scale-105 transition">
               Start Mathematics Mock Test
             </button>

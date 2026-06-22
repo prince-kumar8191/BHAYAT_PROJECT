@@ -1,8 +1,7 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Link } from "react-router-dom";
+import logo from "../assets/logo.png";
 import Footer from "./auth/Footer";
-import logo from "../assets/logo.png"
 
 
 // ✅ Images import karo
@@ -288,18 +287,44 @@ function AwardsCriteria() {
 
         <div className="grid gap-8 max-w-6xl mx-auto">
           {/* Ranking System */}
-          <div className="backdrop-blur-lg bg-white/70 p-6 rounded-2xl shadow-xl hover:scale-[1.01] transition duration-300">
-            <h2 className="text-2xl font-bold text-indigo-600 mb-3">
-              Olympiad Ranking System & Awards
-            </h2>
-            <p>Students are evaluated and awarded ranks at four levels:</p>
-            <ul className="list-disc ml-6 mt-2 space-y-1">
-              <li>National Level</li>
-              <li>State Level</li>
-              <li>District Level</li>
-              <li>School Level</li>
-            </ul>
-          </div>
+          
+
+          <div className="bg-white/80 backdrop-blur-lg p-6 rounded-2xl shadow-xl hover:scale-[1.02] transition duration-300">
+              <h2 className="text-2xl font-bold text-indigo-600 mb-3">
+                Online Dedicated School/Institute Panel Login
+              </h2>
+              <ul className="list-disc ml-6 space-y-2 text-gray-800">
+  <li>
+    Every participating school is provided with a dedicated online login
+    facility.
+  </li>
+
+  <li>
+    Through the school login portal, registered student’s details can be
+    easily accessed and managed.
+  </li>
+
+  <li>
+    Principals and teachers can conveniently view and download student’s
+    results.
+  </li>
+
+  <li>
+    Schools can conduct their own weekly, monthly, quarterly, and half-yearly
+    tests through the portal.
+  </li>
+
+  <li>
+    Schools have the option to upload customized question papers and answer
+    keys for their students.
+  </li>
+
+  <li>
+    The platform supports continuous assessment and helps in enhancing
+    student’s academic performance.
+  </li>
+</ul>
+            </div>
 
           {/* Ranking Criteria + Tie Breaking */}
           <div className="grid md:grid-cols-2 gap-6">
@@ -331,17 +356,18 @@ function AwardsCriteria() {
 
           {/* Login + Alerts */}
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white/80 backdrop-blur-lg p-6 rounded-2xl shadow-xl hover:scale-[1.02] transition duration-300">
-              <h2 className="text-2xl font-bold text-indigo-600 mb-3">
-                Online School Login Facility
-              </h2>
-              <ul className="list-disc ml-6 space-y-1">
-                <li>View registered student details</li>
-                <li>Earn credit points for student participation</li>
-                <li>Access performance reports and analytics</li>
-                <li>Download results for students</li>
-              </ul>
-            </div>
+           <div className="backdrop-blur-lg bg-white/70 p-6 rounded-2xl shadow-xl hover:scale-[1.01] transition duration-300">
+            <h2 className="text-2xl font-bold text-indigo-600 mb-3">
+              Olympiad Ranking System & Awards
+            </h2>
+            <p>Students are evaluated and awarded ranks at four levels:</p>
+            <ul className="list-disc ml-6 mt-2 space-y-1">
+              <li>National Level</li>
+              <li>State Level</li>
+              <li>District Level</li>
+              <li>School Level</li>
+            </ul>
+          </div>
 
             <div className="bg-white/80 backdrop-blur-lg p-6 rounded-2xl shadow-xl hover:scale-[1.02] transition duration-300">
               <h2 className="text-2xl font-bold text-indigo-600 mb-3">
@@ -375,15 +401,15 @@ function AwardsCriteria() {
             </h2>
             <ul className="list-disc ml-6 space-y-1">
               <li>
-                National Level (Ranks 1, 2 & 3): Minimum 4,500 students must
+                National Level (Ranks 1, 2 & 3): Minimum 9,500 students must
                 participate nationwide
               </li>
               <li>
-                State Level: Minimum 450 students must participate from the
+                State Level: Minimum 850 students must participate from the
                 respective state
               </li>
               <li>
-                District/Regional Level: Minimum 120 students must participate
+                District/Regional Level: Minimum 320 students must participate
                 from the respective district/region
               </li>
             </ul>

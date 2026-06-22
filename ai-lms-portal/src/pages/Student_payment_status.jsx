@@ -5,186 +5,670 @@ import { useNavigate } from "react-router-dom";
 export default function StudentsList() {
 
     const [students, setStudents] = useState([]);
+    const [selectedStudents, setSelectedStudents] = useState([]);
+
     const school_code = localStorage.getItem("school_code");
     const navigate = useNavigate();
 
     const [showPayment, setShowPayment] = useState(false);
     const [paymentMethod, setPaymentMethod] = useState("");
-    const [form, setForm] = useState({});
+    const [form, setForm] = useState({
+        upi: "",
+
+        // BANK
+        account: "",
+        ifsc: "",
+        holder: "",
+        bank_name: "",
+
+        // CHEQUE
+        cheque: "",
+
+        // DEMAND DRAFT
+        draft: ""
+    });
 
     useEffect(() => {
         fetchStudents();
     }, []);
 
+    // ✅ FETCH STUDENTS
     const fetchStudents = async () => {
-        const res = await axios.post(`${import.meta.env.VITE_API_URL}/school/all-students`, {
-            school_code
-        });
 
-        setStudents(res.data.students || []);
-    };
-
-    // ✅ PAY ALL → sab pending
-    const handlePayAll = async () => {
         try {
-            const res = await axios.post(`${import.meta.env.VITE_API_URL}0/school/update-all-payment`, {
-                school_code
-            });
 
-            console.log("UPDATE RESPONSE:", res.data);
+            const res = await axios.post(
+                `${import.meta.env.VITE_API_URL}/school/all-students`,
+                {
+                    school_code
+                }
+            );
 
-            fetchStudents();
-            setShowPayment(true);
+            setStudents(res.data.students || []);
 
         } catch (err) {
-            console.log("ERROR:", err.response?.data || err.message);
+
+            console.log(err);
         }
     };
 
-    const handleChange = (e) => {
-        setForm({ ...form, [e.target.name]: e.target.value });
+    // ✅ SINGLE SELECT
+    const handleSelectStudent = (email) => {
+
+        if (selectedStudents.includes(email)) {
+
+            setSelectedStudents(
+                selectedStudents.filter(
+                    (e) => e !== email
+                )
+            );
+
+        } else {
+
+            setSelectedStudents([
+                ...selectedStudents,
+                email
+            ]);
+        }
     };
 
-    // ✅ FIXED SUBMIT (IMPORTANT)
-    const submitPayment = async () => {
+    // ✅ SELECT ALL
+    const handleSelectAll = () => {
+
+        const unpaidStudents = students.filter(
+            (s) =>
+                s.payment_status !== "success"
+        );
+
+        if (
+            selectedStudents.length === unpaidStudents.length
+        ) {
+
+            setSelectedStudents([]);
+
+        } else {
+
+            const allEmails = unpaidStudents.map(
+                (s) => s.email
+            );
+
+            setSelectedStudents(allEmails);
+        }
+    };
+
+    // ✅ ALLOW STUDENTS
+    const handlePayAll = async () => {
+
         try {
 
-            if (!paymentMethod) {
-                alert("❌ Please select payment method");
+            if (
+                selectedStudents.length === 0
+            ) {
+
+                alert(
+                    "❌ Please select students"
+                );
+
                 return;
             }
 
-            const res = await axios.post(`${import.meta.env.VITE_API_URL}/school/save-payment-method`, {
-                school_code,
-                payment_method: paymentMethod,
-                payment_details: form
+            // ✅ CHECKBOX SELECT KARNE KE BAAD PENDING
+            const updatedStudents = students.map((s) => {
+
+                if (
+                    selectedStudents.includes(
+                        s.email
+                    )
+                ) {
+
+                    return {
+                        ...s,
+                        payment_status: "pending"
+                    };
+                }
+
+                return {
+                    ...s,
+                    payment_status:
+                        s.payment_status || ""
+                };
             });
 
-            console.log("SAVE PAYMENT:", res.data);
+            setStudents(updatedStudents);
 
-            fetchStudents(); // 🔥 refresh list after saving
+            // ✅ PAYMENT BOX SHOW
+            setShowPayment(true);
+
+        } catch (err) {
+
+            console.log(
+                err.response?.data ||
+                err.message
+            );
+        }
+    };
+
+    // ✅ FORM CHANGE
+    const handleChange = (e) => {
+
+        setForm({
+            ...form,
+            [e.target.name]:
+                e.target.value
+        });
+    };
+
+    // ✅ SUBMIT PAYMENT
+    const submitPayment = async () => {
+
+        try {
+
+            if (!paymentMethod) {
+
+                alert(
+                    "❌ Please select payment method"
+                );
+
+                return;
+            }
+
+            // ✅ SELECTED STUDENTS
+            const selectedData =
+                students.filter((s) =>
+                    selectedStudents.includes(
+                        s.email
+                    )
+                );
+
+            // ✅ UPDATE PAYMENT
+            await axios.post(
+                `${import.meta.env.VITE_API_URL}/school/update-all-payment`,
+                {
+                    school_code,
+                    students: selectedData
+                }
+            );
+
+            // ✅ SAVE METHOD
+            await axios.post(
+                `${import.meta.env.VITE_API_URL}/school/save-payment-method`,
+                {
+                    school_code,
+                    students: selectedData,
+                    payment_method:
+                        paymentMethod,
+                    payment_details: form
+                }
+            );
+
+            alert(
+                "✅ Payment Submitted Successfully"
+            );
+
+            // ✅ RESET
+            setSelectedStudents([]);
+            setShowPayment(false);
+            setPaymentMethod("");
+            setForm({});
+
             navigate("/Admin_stu_payment");
 
         } catch (err) {
-            console.log("ERROR:", err.response?.data || err.message);
+
+            console.log(
+                "ERROR:",
+                err.response?.data ||
+                err.message
+            );
         }
     };
 
     return (
-        <div style={container}>
-            <h1 style={heading}>📚 All Students (Class Wise)</h1>
 
+        <div style={container}>
+
+            <h1 style={heading}>
+                📚 All Students (Class Wise)
+            </h1>
+
+            {/* ✅ SUMMARY */}
+            <div style={summaryBox}>
+
+                <h3>
+                    👨‍🎓 Selected Students:
+                    {" "}
+                    {selectedStudents.length}
+                </h3>
+
+                {/* <h5>
+                    💰 Total Registration Amount:
+                    ₹
+                    {selectedStudents.length * 299}
+                </h5> */}
+
+                <h5>
+                    💰 Total Registration Amount: ₹
+                    {
+                        students
+                            .filter((s) => selectedStudents.includes(s.email))
+                            .reduce((total, s) => {
+                                const subjectCount = Array.isArray(s.subject)
+                                    ? s.subject.length
+                                    : 1;
+
+                                return total + subjectCount * 299;
+                            }, 0)
+                    }
+                </h5>
+
+            </div>
+
+            {/* ✅ TABLE */}
             <div style={tableWrapper}>
+
                 <table style={table}>
+
                     <thead>
+
                         <tr>
-                            <th style={th}>Sr No</th>
-                            <th style={th}>Name</th>
-                            <th style={th}>Class</th>
-                            <th style={th}>Email</th>
-                            <th style={th}>Phone</th>
-                            <th style={th}>Subject</th>
-                            <th style={th}>Status</th>
+
+                            <th style={th}>
+                                Sr No
+                            </th>
+
+                            <th style={th}>
+                                Name
+                            </th>
+
+                            <th style={th}>
+                                Class
+                            </th>
+
+                            <th style={th}>
+                                Email
+                            </th>
+
+                            <th style={th}>
+                                Phone
+                            </th>
+
+                            <th style={th}>
+                                Subject
+                            </th>
+
+                            <th style={th}>
+                                Date
+                            </th>
+
+                            <th style={th}>
+                                Status
+                            </th>
+
+                            <th style={th}>
+
+                                <input
+                                    type="checkbox"
+                                    checked={
+                                        students.filter(
+                                            (s) =>
+                                                s.payment_status !== "success"
+                                        ).length > 0 &&
+                                        selectedStudents.length ===
+                                        students.filter(
+                                            (s) =>
+                                                s.payment_status !== "success"
+                                        ).length
+                                    }
+                                    onChange={handleSelectAll}
+                                />
+
+                            </th>
+
                         </tr>
+
                     </thead>
 
                     <tbody>
+
                         {students.length > 0 ? (
+
                             students.map((s, i) => (
-                                <tr key={i} style={tr}>
-                                    <td style={td}>{i + 1}</td>
-                                    <td style={td}>{s.name}</td>
-                                    <td style={td}>{s.class}</td>
-                                    <td style={td}>{s.email}</td>
-                                    <td style={td}>{s.phone}</td>
-                                    <td style={td}>{s.subject}</td>
+
+                                <tr
+                                    key={i}
+                                >
 
                                     <td style={td}>
-                                        <span style={{
-                                            color:
-                                                s.payment_status === "unsuccessful"
-                                                    ? "#ef4444"
-                                                    : s.payment_status === "pending"
-                                                        ? "#f59e0b"
-                                                        : "#22c55e",
-                                            fontWeight: "bold"
-                                        }}>
-                                            {s.payment_status}
-                                        </span>
+                                        {i + 1}
                                     </td>
+
+                                    <td style={td}>
+                                        {s.name}
+                                    </td>
+
+                                    <td style={td}>
+                                        {s.class}
+                                    </td>
+
+                                    <td style={td}>
+                                        {s.email}
+                                    </td>
+
+                                    
+
+                                    <td style={td}>
+                                        {s.phone}
+                                    </td>
+
+                                    {/* <td style={td}>
+                                        {s.subject}
+                                    </td> */}
+
+                                    <td style={td}>
+                                        {Array.isArray(s.subject)
+                                            ? s.subject.join(", ")
+                                            : s.subject}
+                                    </td>
+
+                                    <td style={td}>
+
+                                        {s.created_at
+                                            ? new Intl.DateTimeFormat(
+                                                "en-GB",
+                                                {
+                                                    day: "2-digit",
+                                                    month: "2-digit",
+                                                    year: "numeric"
+                                                }
+                                            ).format(
+                                                new Date(
+                                                    s.created_at
+                                                )
+                                            )
+                                            : "N/A"}
+
+                                    </td>
+
+                                    {/* ✅ STATUS */}
+                                    <td style={td}>
+
+                                        <span
+                                            style={{
+                                                color:
+                                                    s.payment_status === "success"
+                                                        ? "#22c55e"
+                                                        : s.payment_status === "pending"
+                                                            ? "#f59e0b"
+                                                            : "#ef4444",
+
+                                                fontWeight: "bold"
+                                            }}
+                                        >
+                                            {
+                                                s.payment_status === "success"
+                                                    ? "success"
+                                                    : s.payment_status === "pending"
+                                                        ? "pending"
+                                                        : "not paid"
+                                            }
+                                        </span>
+
+                                    </td>
+
+                                  
+
+                                    {/* ✅ CHECKBOX */}
+                                    <td style={td}>
+
+                                        {s.payment_status !== "success" ? (
+
+                                            <input
+                                                type="checkbox"
+                                                checked={selectedStudents.includes(
+                                                    s.email
+                                                )}
+                                                onChange={() =>
+                                                    handleSelectStudent(
+                                                        s.email
+                                                    )
+                                                }
+                                            />
+
+                                        ) : (
+
+                                            "✅"
+                                        )}
+
+                                    </td>
+
                                 </tr>
+
                             ))
+
                         ) : (
+
                             <tr>
-                                <td colSpan="7" style={noData}>
+
+                                <td
+                                    colSpan="9"
+                                    style={noData}
+                                >
                                     🚫 No Students Found
                                 </td>
+
                             </tr>
+
                         )}
+
                     </tbody>
+
                 </table>
+
             </div>
 
-            {/* ✅ BUTTON NICHE */}
+            {/* ✅ BUTTON */}
             {students.length > 0 && (
-                <button onClick={handlePayAll} style={payAllBtn}>
-                    💳 Pay All Students
+
+                <button
+                    onClick={handlePayAll}
+                    style={payAllBtn}
+                >
+                    💳 Allow Selected Students
+                    (
+                    {selectedStudents.length}
+                    )
                 </button>
+
             )}
 
-            {/* 🔥 PAYMENT UI */}
+            {/* ✅ PAYMENT BOX */}
             {showPayment && (
+
                 <div style={paymentBox}>
 
-                    <h2 style={{ marginBottom: "10px" }}>💳 Payment Details</h2>
+                    <h2
+                        style={{
+                            marginBottom: "10px"
+                        }}
+                    >
+                        💳 Payment Details
+                    </h2>
 
+                    {/* ✅ PAYMENT METHOD */}
                     <select
                         value={paymentMethod}
-                        onChange={(e) => setPaymentMethod(e.target.value)}
+                        onChange={(e) =>
+                            setPaymentMethod(
+                                e.target.value
+                            )
+                        }
                         style={select}
                     >
-                        <option value="" style={{ color: "black" }}>Select Payment Method</option>
-                        <option value="upi" style={{ color: "black" }}>UPI ID</option>
-                        <option value="scanner" style={{ color: "black" }}>UPI Scanner</option>
-                        <option value="cash" style={{ color: "black" }}>Cash Payment</option>
-                        <option value="bank" style={{ color: "black" }}>Bank Transfer</option>
-                        <option value="cheque" style={{ color: "black" }}>Cheque</option>
-                        <option value="draft" style={{ color: "black" }}>Demand Draft</option>
+
+                        <option value="">
+                            Select Payment Method
+                        </option>
+
+                        <option value="upi">
+                            UPI ID
+                        </option>
+
+                        <option value="scanner">
+                            UPI Scanner
+                        </option>
+
+                        <option value="cash">
+                            Cash Payment
+                        </option>
+
+                        <option value="bank">
+                            Bank Transfer
+                        </option>
+
+                        <option value="cheque">
+                            Cheque
+                        </option>
+
+                        <option value="draft">
+                            Demand Draft
+                        </option>
+
                     </select>
 
-                    {/* 🔥 dynamic fields */}
-
+                    {/* ✅ UPI */}
                     {paymentMethod === "upi" && (
-                        <input name="upi" placeholder="Enter UPI ID (example@upi)" onChange={handleChange} style={input} />
+
+                        <input
+                            name="upi"
+                            placeholder="Enter UPI ID"
+                            onChange={handleChange}
+                            style={input}
+                        />
+
                     )}
 
+                    {/* ✅ BANK */}
                     {paymentMethod === "bank" && (
+
                         <>
-                            <input name="account" placeholder="Account Number" onChange={handleChange} style={input} />
-                            <input name="ifsc" placeholder="IFSC Code" onChange={handleChange} style={input} />
-                            <input name="holder" placeholder="Account Holder Name" onChange={handleChange} style={input} />
+
+                            <input
+                                name="account"
+                                placeholder="Account Number"
+                                onChange={handleChange}
+                                style={input}
+                            />
+
+                            <input
+                                name="ifsc"
+                                placeholder="IFSC Code"
+                                onChange={handleChange}
+                                style={input}
+                            />
+
+                            <input
+                                name="holder"
+                                placeholder="Account Holder Name"
+                                onChange={handleChange}
+                                style={input}
+                            />
+
                         </>
+
                     )}
 
+
+                    {/* ✅ CHEQUE */}
                     {paymentMethod === "cheque" && (
-                        <input name="cheque" placeholder="Cheque Number" onChange={handleChange} style={input} />
+
+                        <>
+
+                            <input
+                                name="cheque"
+                                placeholder="Cheque Number"
+                                onChange={handleChange}
+                                style={input}
+                            />
+
+                            <input
+                                name="bank_name"
+                                placeholder="Bank Name"
+                                onChange={handleChange}
+                                style={input}
+                            />
+
+                            <input
+                                name="holder"
+                                placeholder="Account Holder Name"
+                                onChange={handleChange}
+                                style={input}
+                            />
+
+                            <input
+                                name="ifsc"
+                                placeholder="IFSC Code"
+                                onChange={handleChange}
+                                style={input}
+                            />
+
+                        </>
+
                     )}
 
+                    {/* ✅ DEMAND DRAFT */}
                     {paymentMethod === "draft" && (
-                        <input name="draft" placeholder="Demand Draft Number" onChange={handleChange} style={input} />
+
+                        <>
+
+                            <input
+                                name="draft"
+                                placeholder="Demand Draft Number"
+                                onChange={handleChange}
+                                style={input}
+                            />
+
+                            <input
+                                name="account"
+                                placeholder="Account Number"
+                                onChange={handleChange}
+                                style={input}
+                            />
+
+                            <input
+                                name="holder"
+                                placeholder="Account Holder Name"
+                                onChange={handleChange}
+                                style={input}
+                            />
+
+                        </>
+
                     )}
 
+                    {/* ✅ CASH */}
                     {paymentMethod === "cash" && (
-                        <p style={{ marginTop: "10px", color: "#94a3b8" }}>
+
+                        <p
+                            style={{
+                                marginTop: "10px",
+                                color: "#94a3b8"
+                            }}
+                        >
                             Cash will be collected manually.
                         </p>
+
                     )}
 
-                    <button onClick={submitPayment} style={submitBtn}>
+                    {/* ✅ SUBMIT */}
+                    <button
+                        onClick={submitPayment}
+                        style={submitBtn}
+                    >
                         ✅ Submit Payment
                     </button>
 
                 </div>
+
             )}
 
         </div>
@@ -194,26 +678,36 @@ export default function StudentsList() {
 /* ================= STYLES ================= */
 
 const container = {
-    padding: "30px",
+    padding: "20px",
     background: "#0f172a",
     minHeight: "100vh",
     color: "white",
-    textAlign: "center"
+    textAlign: "center",
+    overflowX: "hidden"
 };
 
 const heading = {
     marginBottom: "20px",
-    fontSize: "28px"
+    fontSize: "clamp(20px, 5vw, 28px)"
+};
+
+const summaryBox = {
+    background: "#1e293b",
+    padding: "15px",
+    borderRadius: "12px",
+    marginBottom: "20px",
+    border: "1px solid #334155"
 };
 
 const tableWrapper = {
     width: "100%",
-    display: "flex",
-    justifyContent: "center"
+    overflowX: "auto",
+    WebkitOverflowScrolling: "touch"
 };
 
 const table = {
-    width: "90%",
+    width: "100%",
+    minWidth: "900px",
     borderCollapse: "collapse",
     background: "#1e293b",
     borderRadius: "10px",
@@ -224,17 +718,17 @@ const th = {
     padding: "14px",
     background: "#020617",
     color: "white",
-    borderBottom: "1px solid #334155"
+    borderBottom: "1px solid #334155",
+    fontSize: "14px",
+    whiteSpace: "nowrap"
 };
 
 const td = {
     padding: "12px",
     color: "white",
-    borderBottom: "1px solid #334155"
-};
-
-const tr = {
-    transition: "0.3s"
+    borderBottom: "1px solid #334155",
+    fontSize: "14px",
+    whiteSpace: "nowrap"
 };
 
 const payAllBtn = {
@@ -245,7 +739,9 @@ const payAllBtn = {
     borderRadius: "10px",
     cursor: "pointer",
     fontWeight: "bold",
-    fontSize: "16px"
+    fontSize: "16px",
+    width: "100%",
+    maxWidth: "320px"
 };
 
 const paymentBox = {
@@ -253,15 +749,20 @@ const paymentBox = {
     padding: "25px",
     background: "#1e293b",
     borderRadius: "12px",
+    width: "100%",
     maxWidth: "400px",
-    marginInline: "auto"
+    marginInline: "auto",
+    boxSizing: "border-box"
 };
 
 const select = {
     padding: "10px",
     borderRadius: "10px",
     width: "100%",
-    marginTop: "10px"
+    marginTop: "10px",
+    boxSizing: "border-box",
+    background: "white",
+    color: "black"
 };
 
 const input = {
@@ -269,7 +770,8 @@ const input = {
     marginTop: "10px",
     borderRadius: "10px",
     border: "none",
-    width: "100%"
+    width: "100%",
+    boxSizing: "border-box"
 };
 
 const submitBtn = {
@@ -280,7 +782,8 @@ const submitBtn = {
     borderRadius: "10px",
     cursor: "pointer",
     width: "100%",
-    fontWeight: "bold"
+    fontWeight: "bold",
+    color: "white"
 };
 
 const noData = {

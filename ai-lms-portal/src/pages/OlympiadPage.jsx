@@ -1,16 +1,20 @@
-
-
-
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Footer from "./auth/Footer";
 import logo from "../assets/logo.png";
+import Footer from "./auth/Footer";
 
 export default function OlympiadPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openSubjectClass, setOpenSubjectClass] = useState(null);
 const [showAwards, setShowAwards] = useState(false);
   const navigate = useNavigate();
+  useEffect(() => {
+          window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: "instant",
+          });
+        }, []);
 
   // 🔥 USER DATA
   const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
@@ -309,14 +313,14 @@ const [showAwards, setShowAwards] = useState(false);
                 </button>
 
                 {/* PYQ BUTTON */}
-                <Link to={`/PYQS_Download_Pages`}>
+                <Link to={`/signup/student_signup`}>
                   <button className="bg-purple-600 text-white px-5 py-2 rounded-full hover:scale-105 transition">
                     PYQ
                   </button>
                 </Link>
 
                 {/* MOCK TEST BUTTON */}
-                <Link to={`/MockStart?class=${cls}`}>
+                <Link to={`/signup/student_signup`}>
                   <button className="bg-pink-600 text-white px-5 py-2 rounded-full hover:scale-105 transition">
                     Mock Test
                   </button>
@@ -415,25 +419,25 @@ const [showAwards, setShowAwards] = useState(false);
                     {/* CLASS 11 */}
                     {cls === 11 && (
                       <>
-                        <Link to="/class-11-physics">
+                        <Link to="/class11_physics">
                           <button className="w-full px-4 py-3 text-left hover:bg-violet-50 text-violet-700 font-semibold border-b border-gray-100 text-sm transition">
                             ⚛️ Physics
                           </button>
                         </Link>
 
-                        <Link to="/class-11-chemistry">
+                        <Link to="/class11_chemistry">
                           <button className="w-full px-4 py-3 text-left hover:bg-pink-50 text-pink-700 font-semibold border-b border-gray-100 text-sm transition">
                             🧫 Chemistry
                           </button>
                         </Link>
 
-                        <Link to="/class-11-mathematics">
+                        <Link to="/class11_maths">
                           <button className="w-full px-4 py-3 text-left hover:bg-blue-50 text-blue-700 font-semibold border-b border-gray-100 text-sm transition">
                             📘 Mathematics
                           </button>
                         </Link>
 
-                        <Link to="/class-11-biology">
+                        <Link to="/class11_biology">
                           <button className="w-full px-4 py-3 text-left hover:bg-green-50 text-green-700 font-semibold text-sm transition">
                             🌿 Biology
                           </button>
@@ -444,25 +448,25 @@ const [showAwards, setShowAwards] = useState(false);
                     {/* CLASS 12 */}
                     {cls === 12 && (
                       <>
-                        <Link to="/class-12-physics">
+                        <Link to="/class12_pcm">
                           <button className="w-full px-4 py-3 text-left hover:bg-violet-50 text-violet-700 font-semibold border-b border-gray-100 text-sm transition">
                             ⚛️ Physics
                           </button>
                         </Link>
 
-                        <Link to="/class-12-chemistry">
+                        <Link to="/class12_chemistry">
                           <button className="w-full px-4 py-3 text-left hover:bg-pink-50 text-pink-700 font-semibold border-b border-gray-100 text-sm transition">
                             🧫 Chemistry
                           </button>
                         </Link>
 
-                        <Link to="/class-12-mathematics">
+                        <Link to="/class12_maths">
                           <button className="w-full px-4 py-3 text-left hover:bg-blue-50 text-blue-700 font-semibold border-b border-gray-100 text-sm transition">
                             📘 Mathematics
                           </button>
                         </Link>
 
-                        <Link to="/class-12-biology">
+                        <Link to="/class12_biology">
                           <button className="w-full px-4 py-3 text-left hover:bg-green-50 text-green-700 font-semibold text-sm transition">
                             🌿 Biology
                           </button>

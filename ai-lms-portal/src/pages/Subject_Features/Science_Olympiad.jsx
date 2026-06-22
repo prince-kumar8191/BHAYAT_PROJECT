@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { FaFlask, FaBrain, FaChartLine, FaTrophy, FaLaptopCode, FaMicroscope } from "react-icons/fa";
@@ -9,6 +9,13 @@ export default function ScienceOlympiad() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showAwards, setShowAwards] = useState(false);
   const navigate = useNavigate();
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  }, []);
   const goToScholarship = () => navigate("/scholarship");
   const isLoggedIn = localStorage.getItem("isLoggedIn");
   const role = localStorage.getItem("role");
@@ -85,14 +92,14 @@ export default function ScienceOlympiad() {
                   </button>
                 </div>
               )}
-             
+
             </div>
-             <a
-                onClick={() => navigate("/Criteria")}
-                className="hover:text-indigo-600 cursor-pointer"
-              >
-                Criteria
-              </a>
+            <a
+              onClick={() => navigate("/Criteria")}
+              className="hover:text-indigo-600 cursor-pointer"
+            >
+              Criteria
+            </a>
             <a onClick={goToOlympiads} className="hover:text-indigo-600 cursor-pointer">
               Olympiads
             </a>
@@ -202,11 +209,11 @@ export default function ScienceOlympiad() {
                   </button>
                 </div>
               )}
-              
+
             </div>
             <a onClick={() => navigate("/Criteria")}>
-                Criteria
-              </a>
+              Criteria
+            </a>
 
             {isLoggedIn ? (
               <>
@@ -277,7 +284,7 @@ export default function ScienceOlympiad() {
               Physics, Chemistry and Biology.
             </p>
 
-            <Link to="/Science_mock" >
+            <Link to="/signup/student_signup" >
               <button className="bg-indigo-600 text-white px-8 py-3 rounded-full text-lg hover:scale-105 transition">
                 Start Mock Test
               </button>
@@ -383,7 +390,7 @@ export default function ScienceOlympiad() {
 
         <div className="text-center mt-12">
 
-          <Link to="/Science_mock" >
+          <Link to="/signup/student_signup" >
             <button className="bg-indigo-600 text-white px-10 py-3 text-lg rounded-full hover:scale-105 transition">
               Start Science Mock Test
             </button>

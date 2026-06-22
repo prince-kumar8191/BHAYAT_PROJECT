@@ -222,32 +222,67 @@ export default function Mocktest() {
 
             {/* POPUP */}
             {showSubmitPopup && (
-                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
 
-                    <div className="bg-white p-6 rounded shadow-lg text-center w-[350px]">
+                    <div className="bg-white w-[420px] rounded-2xl shadow-2xl p-6 animate-[fadeIn_.3s_ease]">
 
-                        <h2 className="text-xl font-bold mb-3">
-                            Confirm Submission
+                        {/* Icon */}
+                        <div className="flex justify-center mb-4">
+                            <div className="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center">
+                                <span className="text-3xl">⚠️</span>
+                            </div>
+                        </div>
+
+                        {/* Heading */}
+                        <h2 className="text-2xl font-bold text-center text-gray-800">
+                            Submit Mock Test?
                         </h2>
 
-                        <p className="mb-6">
-                            Are you sure you want to submit the Test?
+                        {/* Description */}
+                        <p className="text-center text-gray-600 mt-3 leading-relaxed">
+                            Once you submit the test, you won't be able to change your answers.
+                            Please make sure you have reviewed all questions.
                         </p>
 
-                        <div className="flex justify-center gap-4">
+                        {/* Stats */}
+                        <div className="mt-5 bg-gray-50 rounded-lg p-4 border">
+
+                            <div className="flex justify-between">
+                                <span>Total Questions</span>
+                                <span className="font-bold">{questions.length}</span>
+                            </div>
+
+                            <div className="flex justify-between mt-2">
+                                <span>Answered</span>
+                                <span className="font-bold text-green-600">
+                                    {Object.keys(answers).length}
+                                </span>
+                            </div>
+
+                            <div className="flex justify-between mt-2">
+                                <span>Unanswered</span>
+                                <span className="font-bold text-red-600">
+                                    {questions.length - Object.keys(answers).length}
+                                </span>
+                            </div>
+
+                        </div>
+
+                        {/* Buttons */}
+                        <div className="flex gap-3 mt-6">
 
                             <button
                                 onClick={() => setShowSubmitPopup(false)}
-                                className="bg-gray-500 text-white px-4 py-2 rounded"
+                                className="flex-1 py-3 rounded-lg border border-gray-300 font-semibold hover:bg-gray-100 transition"
                             >
-                                Cancel
+                                Continue Test
                             </button>
 
                             <button
                                 onClick={submitExam}
-                                className="bg-red-600 text-white px-4 py-2 rounded"
+                                className="flex-1 py-3 rounded-lg bg-red-600 text-white font-semibold hover:bg-red-700 transition"
                             >
-                                Submit
+                                Submit Now
                             </button>
 
                         </div>
@@ -255,6 +290,7 @@ export default function Mocktest() {
                     </div>
 
                 </div>
+
             )}
 
         </div>

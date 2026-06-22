@@ -1,3 +1,6 @@
+
+
+
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import {
@@ -14,7 +17,6 @@ export default function StudentDashboard() {
 
     const name = studentData?.name || "Student";
 
-    // 🔥 FIX HERE (IMPORTANT)
     const StudentId =
         studentData?.StudentId ||
         studentData?.studentId ||
@@ -22,7 +24,7 @@ export default function StudentDashboard() {
         "";
 
     const profilePhoto = studentData?.photo
-        ? studentData.photo
+        ? `${import.meta.env.VITE_API_URL}${studentData.photo}`
         : "https://www.w3schools.com/howto/img_avatar.png";
 
     return (
@@ -37,7 +39,7 @@ export default function StudentDashboard() {
             ${menuOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}>
 
                 <div className="p-6 text-2xl font-bold border-b border-white/20 flex justify-between items-center">
-                    🎓 Portal
+                    🎓 Student
                     <button onClick={() => setMenuOpen(false)} className="md:hidden text-xl">
                         <FaTimes />
                     </button>
@@ -61,17 +63,16 @@ export default function StudentDashboard() {
                         📝 Mock Tests
                     </Link>
 
-                    <a className="flex items-center gap-3 p-3 rounded-xl hover:bg-pink-500/20">
-                        <FaClipboardList className="text-purple-400 text-lg" /> PYQ
-                    </a>
+                    <Link to="/PYQS_Download_Pages" className="flex items-center gap-3 p-3 rounded-xl hover:bg-purple-500/20">
+                        📝 PYQ
+                    </Link>
+
 
                     <Link to="/register" className="flex items-center gap-3 p-3 rounded-xl hover:bg-blue-500/20">
                         🎯 Register Now
                     </Link>
 
-                    <a className="flex items-center gap-3 p-3 rounded-xl hover:bg-green-500/20">
-                        <FaChartBar className="text-green-400 text-lg" /> Results
-                    </a>
+
 
                     <Link to={`/SkillExamLogin`} className="flex items-center gap-3 p-3 rounded-xl hover:bg-purple-500/20">
                         🧠 Skill Test Login
@@ -82,7 +83,7 @@ export default function StudentDashboard() {
                     </Link>
 
                     <Link to="/Student_paid_unpaid" className="flex items-center gap-3 p-3 rounded-xl hover:bg-yellow-500/20">
-                        <FaMoneyBill className="text-yellow-400 text-lg" /> Payment Status
+                        <FaMoneyBill className="text-yellow-400 text-lg" />Payment Status
                     </Link>
 
                     <Link to="/BenefitPay" className="flex items-center gap-3 p-3 rounded-xl hover:bg-pink-500/20">
@@ -90,7 +91,7 @@ export default function StudentDashboard() {
                     </Link>
 
                     <Link to="/StudentRefer" className="flex items-center gap-3 p-3 rounded-xl hover:bg-blue-500/20">
-                        🤝 Referral
+                        🤝 Refer & Earn
                     </Link>
 
                     <button
@@ -158,16 +159,24 @@ export default function StudentDashboard() {
                     </h1>
 
                     {/* TOP CARDS */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-8">
                         {[
                             { title: "Registered Exams", value: "00" },
                             { title: "Mock Tests Completed", value: "00" },
                             { title: "Best Score", value: "00%" },
                             { title: "Certificates Earned", value: "00" }
                         ].map((card, i) => (
-                            <div key={i} className="bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-center hover:scale-105 transition h-[100px] flex flex-col justify-center">
-                                <p className="text-xs opacity-70">{card.title}</p>
-                                <h2 className="text-xl md:text-2xl font-bold text-blue-300">{card.value}</h2>
+                            <div
+                                key={i}
+                                className="bg-white/10 backdrop-blur-xl p-6 md:p-8 rounded-3xl border border-white/20 text-center hover:scale-105 transition h-[170px] flex flex-col justify-center"
+                            >
+                                <p className="text-sm md:text-xl opacity-80 mb-4 font-medium">
+                                    {card.title}
+                                </p>
+
+                                <h2 className="text-3xl md:text-5xl font-bold text-blue-300">
+                                    {card.value}
+                                </h2>
                             </div>
                         ))}
                     </div>
@@ -189,6 +198,14 @@ export default function StudentDashboard() {
                             </div>
                         </Link>
 
+                        <Link to="/Skill_Stu_Show">
+                            <div
+                                className="bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-center flex items-center justify-center h-[100px] hover:scale-105 transition cursor-pointer"
+                            >
+                                📅 View Skill Exams
+                            </div>
+                        </Link>
+
                         <div className="bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-center flex items-center justify-center h-[100px] hover:scale-105 transition">
                             {StudentId ? (
                                 <Link to={`/ResultPage/${StudentId}`}>📊 Results</Link>
@@ -201,11 +218,19 @@ export default function StudentDashboard() {
                             ) : <p>Loading...</p>}
                         </div>
 
-                        <div className="bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-center flex items-center justify-center h-[100px] hover:scale-105 transition">
+                        {/* <div className="bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-center flex items-center justify-center h-[100px] hover:scale-105 transition">
                             {StudentId ? (
                                 <Link to={`/certificate/${StudentId}`} className="flex items-center gap-2 justify-center">
                                     <FaCertificate className="text-yellow-400 text-2xl" />
                                     <span>Certificate</span>
+                                </Link>
+                            ) : <p>Loading...</p>}
+                        </div> */}
+
+                        <div className="bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-center flex items-center justify-center h-[100px] hover:scale-105 transition">
+                            {StudentId ? (
+                                <Link to={`/certificate/${StudentId}/${studentData.subject}`}>
+                                    🏅 Certificate
                                 </Link>
                             ) : <p>Loading...</p>}
                         </div>

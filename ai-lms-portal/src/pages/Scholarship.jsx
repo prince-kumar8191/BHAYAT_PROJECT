@@ -389,7 +389,7 @@ function ScholarshipPage() {
           </div>
 
           <div>
-            <h3 className="text-4xl font-bold">₹2500</h3>
+            <h3 className="text-4xl font-bold">₹500</h3>
             <p>Cash Award Per Winner</p>
           </div>
 

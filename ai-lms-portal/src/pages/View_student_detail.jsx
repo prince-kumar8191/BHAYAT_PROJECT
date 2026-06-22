@@ -43,14 +43,30 @@ export default function Results() {
 
         <select
           value={className}
-          onChange={(e) => setClassName(e.target.value)}
+          // onChange={(e) => setClassName(e.target.value)}
+          onChange={(e) => {
+            setClassName(e.target.value);
+            setSubject(""); // class change hote hi subject reset
+          }}
+
           style={selectStyle}
         >
           <option value="">Select Class</option>
-          {[6,7,8,9,10,11,12].map(c => (
+          {[6, 7, 8, 9, 10, 11, 12].map(c => (
             <option key={c} value={c}>Class {c}</option>
           ))}
         </select>
+
+        {/* <select
+          value={subject}
+          onChange={(e) => setSubject(e.target.value)}
+          style={selectStyle}
+        >
+          <option value="">Select Subject</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="science">Science</option>
+        </select> */}
+
 
         <select
           value={subject}
@@ -58,8 +74,20 @@ export default function Results() {
           style={selectStyle}
         >
           <option value="">Select Subject</option>
-          <option value="maths">Mathematics</option>
-          <option value="science">Science</option>
+
+          {["6", "7", "8", "9", "10"].includes(String(className)) && (
+            <>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Science">Science</option>
+            </>
+          )}
+
+          {["11", "12"].includes(String(className)) && (
+            <>
+              <option value="PCM">PCM</option>
+              <option value="PCB">PCB</option>
+            </>
+          )}
         </select>
 
         <button onClick={fetchResults} style={btn}>
@@ -84,7 +112,7 @@ export default function Results() {
               <th style={th}>Email</th>
               <th style={th}>Class</th>
               <th style={th}>Subject</th>
-               {/* 🔥 NEW */}
+              {/* 🔥 NEW */}
             </tr>
           </thead>
 
@@ -94,10 +122,15 @@ export default function Results() {
               <tr key={i}>
                 <td style={td}>{i + 1}</td>
                 <td style={td}>{s.name}</td>
-                <td style={td}>{s.email}</td> 
+                <td style={td}>{s.email}</td>
                 <td style={td}>{s.class}</td>
-                <td style={td}>{s.subject}</td>
-                 {/* 🔥 NEW */}
+                {/* <td style={td}>{s.subject}</td> */}
+                <td style={td}>
+                  {Array.isArray(s.subject)
+                    ? s.subject.join(", ")
+                    : s.subject}
+                </td>
+                {/* 🔥 NEW */}
               </tr>
             ))}
 

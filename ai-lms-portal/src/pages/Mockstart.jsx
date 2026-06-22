@@ -7,7 +7,8 @@ export default function MockStart() {
 
     const [selectedClass, setSelectedClass] = useState("");
     const [subject, setSubject] = useState("");
-    
+    const [subjects, setSubjects] = useState([]);
+
 
     const startTest = () => {
 
@@ -23,6 +24,29 @@ export default function MockStart() {
         navigate("/MockTest");
     };
 
+    const handleClassChange = (e) => {
+        const cls = e.target.value;
+
+        setSelectedClass(cls);
+        setSubject("");
+
+        if (cls === "11" || cls === "12") {
+            setSubjects([
+                "physics",
+                "chemistry",
+                "math",
+                "biology"
+            ]);
+        } else {
+            setSubjects([
+                "math",
+                "science"
+            ]);
+        }
+    };
+
+
+
     return (
 
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-100 to-purple-200">
@@ -36,7 +60,7 @@ export default function MockStart() {
                 {/* CLASS SELECT */}
                 <select
                     value={selectedClass}
-                    onChange={(e) => setSelectedClass(e.target.value)}
+                    onChange={handleClassChange}
                     className="w-full p-3 border rounded mb-4"
                 >
                     <option value="">Select Class</option>
@@ -44,10 +68,9 @@ export default function MockStart() {
                     <option value="7">Class 7</option>
                     <option value="8">Class 8</option>
                     <option value="9">Class 9</option>
-                    <option value="10">Class10</option>
+                    <option value="10">Class 10</option>
                     <option value="11">Class 11</option>
                     <option value="12">Class 12</option>
-
                 </select>
 
                 {/* SUBJECT SELECT */}
@@ -57,9 +80,12 @@ export default function MockStart() {
                     className="w-full p-3 border rounded mb-6"
                 >
                     <option value="">Select Subject</option>
-                    <option value="math">Math</option>
-                    <option value="science">Science</option>
-                    <option value="gk">GK</option>
+
+                    {subjects.map((sub) => (
+                        <option key={sub} value={sub}>
+                            {sub.charAt(0).toUpperCase() + sub.slice(1)}
+                        </option>
+                    ))}
                 </select>
 
                 <button

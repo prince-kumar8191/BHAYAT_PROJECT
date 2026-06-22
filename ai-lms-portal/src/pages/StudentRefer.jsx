@@ -5,26 +5,64 @@
 
 
 import React, { useState, useEffect } from "react";
+import axios from "axios";
 
 export default function StudentRefer() {
   const [referralCode, setReferralCode] = useState("");
   const [totalReferrals, setTotalReferrals] = useState(0);
   const [earnings, setEarnings] = useState(0);
 
-  useEffect(() => {
-    const student = JSON.parse(localStorage.getItem("student") || "{}");
+ useEffect(() => {
 
-    if (student.StudentId) {
-      setReferralCode(student.StudentId);
-    }
+  const localStudent = JSON.parse(
+    localStorage.getItem("student") || "{}"
+  );
 
-    setTotalReferrals(student.totalReferrals || 0);
-    setEarnings(student.creditPoints || 0);
-  }, []);
+  if (!localStudent.StudentId) return;
 
-  const referralLink = `https://yourwebsite.com/register?ref=${referralCode}`;
+  axios
+    .get(
+      `${import.meta.env.VITE_API_URL}/student/${localStudent.StudentId}`
+    )
+    .then((res) => {
 
-  const message = `Join using my referral link and earn rewards 🎁\n${referralLink}`;
+      console.log("STUDENT DATA:", res.data);
+
+      setReferralCode(
+        res.data.referredCode || res.data.StudentId
+      );
+
+      setTotalReferrals(
+        res.data.totalReferrals || 0
+      );
+
+      setEarnings(
+        res.data.creditPoints || 0
+      );
+
+      // 🔥 localStorage update
+      localStorage.setItem(
+        "student",
+        JSON.stringify(res.data)
+      );
+
+    })
+    .catch((err) => {
+      console.error(err);
+    });
+
+}, []);
+
+  const referralLink = `https://olympiadbhayat.org/signup/student_signup?ref=${referralCode}`;
+
+
+
+
+  const message = ` Join BHAYAT Olympiad using my referral link.
+                    First create your account using the link below
+                    After signup, complete your registration
+
+🔗 ${referralLink}`;
 
   const copyLink = async () => {
     try {

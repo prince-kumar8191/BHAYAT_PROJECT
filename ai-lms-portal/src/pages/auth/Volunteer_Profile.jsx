@@ -173,16 +173,7 @@ function VolunteerProfile() {
               🤝 Refer & Earn
             </Link>
 
-            <li
-              onClick={() => {
-                localStorage.removeItem("volunteerEmail");
-                window.location.href = "/Volunteer_Login";
-              }}
-              className="p-3 rounded-2xl cursor-pointer"
-              style={logoutStyle}
-            >
-              🔓➡️ Logout
-            </li>
+            
           </ul>
         </div>
       </div>

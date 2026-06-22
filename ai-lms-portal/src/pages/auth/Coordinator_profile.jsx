@@ -193,7 +193,10 @@ function CoordinatorProfile() {
               <div className="flex items-center gap-4">
                 <div className="avatar">
                   {profile.photo ? (
-                    <img src={profile.photo} alt="" />
+                    <img
+                      src={profile.photo}
+                      alt="profile"
+                    />
                   ) : (
                     profile.name?.charAt(0) || "C"
                   )}
@@ -258,7 +261,7 @@ function CoordinatorProfile() {
                 <h3 className="text-xl font-bold mb-3">Skills</h3>
 
                 <div className="flex flex-wrap gap-2">
-                  {["Leadership","Communication","Management","Coordination"].map((s,i)=>(
+                  {["Leadership", "Communication", "Management", "Coordination"].map((s, i) => (
                     <span key={i} className="skillTag">{s}</span>
                   ))}
                 </div>
@@ -307,10 +310,19 @@ function CoordinatorProfile() {
   width:60px;
   height:60px;
   border-radius:50%;
+  overflow:hidden;
   background: linear-gradient(90deg,#00e5ff,#00bcd4);
   display:flex;
   align-items:center;
   justify-content:center;
+  flex-shrink:0;
+}
+
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
 }
 
 .skillTag{

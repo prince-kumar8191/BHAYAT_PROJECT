@@ -1,23 +1,21 @@
-
-
-import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import Footer from "./auth/Footer";
 import axios from "axios";
-import logo from "../assets/logo.png";
+import { useEffect, useState } from "react";
 import {
-  FaMapMarkerAlt,
-  FaPhoneAlt,
-  FaEnvelope,
-  FaGlobe,
+  FaBuilding,
   FaClock,
+  FaEnvelope,
   FaFacebookF,
+  FaGlobe,
   FaInstagram,
   FaLinkedinIn,
-  FaYoutube,
+  FaMapMarkerAlt,
   FaPaperPlane,
-  FaBuilding,
+  FaPhoneAlt,
+  FaYoutube,
 } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+import logo from "../assets/logo.png";
+import Footer from "./auth/Footer";
 
 function ContactUs() {
   const navigate = useNavigate();
@@ -64,56 +62,36 @@ function ContactUs() {
   };
 
 
-  // const handleSubmit = async (e) => {
-  //   e.preventDefault();
 
-  //   try {
-  //     await axios.post("http://localhost:5000/api/contact", formData);
-
-  //     alert("Message Sent ✅");
-
-  //     setFormData({
-  //       name: "",
-  //       phone: "",
-  //       email: "",
-  //       subject: "",
-  //       message: ""
-  //     });
-
-  //   } catch (err) {
-  //     console.error(err);
-  //     alert("Error ❌");
-  //   }
-  // };
 
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  try {
-    const res = await axios.post(
-      "http://localhost:5000/api/contact",
-      formData
-    );
+    try {
+      const res = await axios.post(
+        `${import.meta.env.VITE_API_URL}/api/contact`,
+        formData
+      );
 
-    // 🔥 direct message show
-    alert(res.data.message);
+      // 🔥 direct message show
+      alert(res.data.message);
 
-    // ✅ agar success ho to form clear
-    if (res.data.success) {
-      setFormData({
-        fullName: "",
-        phone: "",
-        email: "",
-        subject: "",
-        message: "",
-      });
+      // ✅ agar success ho to form clear
+      if (res.data.success) {
+        setFormData({
+          fullName: "",
+          phone: "",
+          email: "",
+          subject: "",
+          message: "",
+        });
+      }
+
+    } catch (err) {
+      alert("Server error ❌");
     }
-
-  } catch (err) {
-    alert("Server error ❌");
-  }
-};
+  };
 
   return (
     <>
@@ -715,16 +693,16 @@ function ContactUs() {
                 </h3>
 
                 <div className="flex flex-wrap gap-4 mb-6">
-                  <a href="#" className="social-icon facebook">
+                  <a href="https://www.facebook.com/share/1Azj7ZW8dz/" className="social-icon facebook">
                     <FaFacebookF />
                   </a>
-                  <a href="#" className="social-icon instagram">
+                  <a href="https://www.instagram.com/bhayatedu/" className="social-icon instagram">
                     <FaInstagram />
                   </a>
                   <a href="#" className="social-icon linkedin">
                     <FaLinkedinIn />
                   </a>
-                  <a href="#" className="social-icon youtube">
+                  <a href="https://youtube.com/@bhayatorg?si=rL_1FKTRgiSPJP7F" className="social-icon youtube">
                     <FaYoutube />
                   </a>
                 </div>
@@ -753,7 +731,7 @@ function ContactUs() {
                     <input
                       type="text"
                       name="fullName"
-                      value={formData.fullName || ""}   
+                      value={formData.fullName || ""}
                       onChange={handleChange}
                       placeholder="Enter your full name"
                       className="input-style"
@@ -867,7 +845,16 @@ function ContactUs() {
             <div className="glass rounded-3xl p-6 hover-lift text-center">
               <div className="text-3xl mb-3">🌐</div>
               <h3 className="text-xl font-bold text-sky-200 mb-2">Website</h3>
-              <p className="text-white/80">www.bhayat.org</p>
+              <p className="text-white/80">
+                <a
+                  href="https://www.bhayat.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white underline"
+                >
+                  www.bhayat.org
+                </a>
+              </p>
             </div>
           </div>
         </section>
@@ -879,22 +866,3 @@ function ContactUs() {
 }
 
 export default ContactUs;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

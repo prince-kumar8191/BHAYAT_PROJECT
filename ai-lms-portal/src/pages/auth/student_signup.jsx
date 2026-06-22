@@ -1,16 +1,11 @@
-
-
-
-
-
-
-
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 
 function Signup() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   // 🔹 Unique Student ID Generator
   const generateStudentId = () => {
@@ -24,16 +19,23 @@ function Signup() {
     name: "",
     email: "",
     password: "",
-    referredCode: ""
+    referredBy: "",
   });
 
-   const [accepted, setAccepted] = useState(false);
+  const [accepted, setAccepted] = useState(false);
+
+
 
   // Generate StudentId on component mount
   useEffect(() => {
+    const ref = searchParams.get("ref");
+    
+
     setForm((prev) => ({
+
       ...prev,
       StudentId: generateStudentId(),
+      referredBy: ref || "",
     }));
   }, []);
 
@@ -50,10 +52,10 @@ function Signup() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-     if (!accepted) {
-    alert("Please accept the Terms and Conditions");
-    return;
-  }
+    if (!accepted) {
+      alert("Please accept the Terms and Conditions");
+      return;
+    }
 
     try {
       const res = await axios.post(`${import.meta.env.VITE_API_URL}/signup`, form);
@@ -67,7 +69,8 @@ function Signup() {
         JSON.stringify({
           name: form.name,
           email: form.email,
-          StudentId: form.StudentId
+          StudentId: form.StudentId,
+          referredBy: form.referredBy || ""
         })
       );
 
@@ -147,20 +150,32 @@ function Signup() {
             required
           />
         </div>
-  
-          <div className="md:col-span-2 flex items-start gap-2">
-            <input
-              type="checkbox"
-              checked={accepted}
-              onChange={(e) => setAccepted(e.target.checked)}
-              className="mt-1"
-              required
-            />
-            <label className="text-white text-sm">
-              I hereby agree to share my detail for for purpose mention over here and and read the Terms and Conditions policy of the organisation listed below.
-            </label>
-          </div>
-        
+        {/* Referral Code */}
+        <div className="mb-4">
+          <label className="text-white text-sm">Referral Code</label>
+
+          <input
+            name="referredBy"
+            type="text"
+            value={form.referredBy}
+            placeholder="Referral Code"
+            className="w-full mt-1 p-3 rounded-xl bg-white/30 text-white placeholder-white focus:outline-none"
+            readOnly
+          />
+        </div>
+        <div className="md:col-span-2 flex items-start gap-2">
+          <input
+            type="checkbox"
+            checked={accepted}
+            onChange={(e) => setAccepted(e.target.checked)}
+            className="mt-1"
+            required
+          />
+          <label className="text-white text-sm">
+            I hereby agree to share my detail for for purpose mention over here and and read the Terms and Conditions policy of the organisation listed on website.
+          </label>
+        </div>
+
 
         <button
           type="submit"

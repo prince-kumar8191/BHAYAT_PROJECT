@@ -50,7 +50,15 @@ export default function StudentRefer() {
         }
     }, []);
 
-    const referralLink = `https://yourwebsite.com/register?ref=${referralCode}`;
+    const referralLink = `https://olympiadbhayat.org/signup/student_signup?ref=${referralCode}`;
+
+
+
+    const message = ` Join BHAYAT Olympiad using my referral link.
+
+First create your account using the link below
+After signup, complete your registration
+🔗 ${referralLink}`;
 
     const copyLink = async () => {
         try {
@@ -136,7 +144,7 @@ export default function StudentRefer() {
 
                         {/* WhatsApp */}
                         <a
-                            href={`https://wa.me/?text=${encodeURIComponent(referralLink)}`}
+                            href={`https://wa.me/?text=${encodeURIComponent(message)}`}
                             target="_blank"
                             rel="noreferrer"
                             className="bg-green-500 text-white px-4 py-2 rounded-lg"

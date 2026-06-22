@@ -16,7 +16,7 @@ function StudentLogin() {
   const [form, setForm] = useState({
     email: "",
     password: ""
-    
+
   });
 
   const handleChange = (e) => {
@@ -28,7 +28,7 @@ function StudentLogin() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-     console.log("Sending:", form);
+    console.log("Sending:", form);
 
     try {
       const res = await axios.post(`${import.meta.env.VITE_API_URL}/student-login`, form);
@@ -39,7 +39,7 @@ function StudentLogin() {
       if (res.data.success) {
         const dbStudent = res.data.student || {};
 
-         console.log("Student Data:", dbStudent); 
+        console.log("Student Data:", dbStudent);
 
         // ✅ Fixed: proper mapping for all fields
         const studentData = {
@@ -63,19 +63,24 @@ function StudentLogin() {
           mother_occupation: dbStudent.mother_occupation || "",
           blood_group: dbStudent.blood_group || "",
           photo: dbStudent.photo || "",
-          skills: dbStudent.skills || []
+          skills: dbStudent.skills || [],
+          referredBy: dbStudent.referredBy || "",
         };
 
         console.log("Saved Student for Dashboard:", studentData);
 
         localStorage.setItem("student", JSON.stringify(studentData));
+        localStorage.setItem("studentId",studentData.StudentId);
+        localStorage.getItem("studentId")
+
+
         //========permanent login ========
-       localStorage.setItem("studentLogin", "true");
-   localStorage.setItem("isLoggedIn", "true");
-      localStorage.setItem("role", "student");
+        localStorage.setItem("studentLogin", "true");
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("role", "student");
 
 
-      
+
 
         navigate("/Student_Dashboard");
       }
@@ -129,7 +134,16 @@ function StudentLogin() {
                 className="bg-transparent outline-none w-full py-3 text-white placeholder-white/70"
               />
             </div>
+            <p className="text-center mt-4">
+              <a
+                href="/forgot-password"
+                className="text-blue-600 hover:underline"
+              >
+                Forgot Password?
+              </a>
+            </p>
           </div>
+
 
           <button
             type="submit"

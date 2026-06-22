@@ -126,26 +126,32 @@ export default function CoordinatorSignup() {
       try {
         setLoadingPincode(true);
 
-        const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+        const res = await fetch("/data.json");
         const data = await res.json();
 
-        const result = data?.[0];
+        const allData = data.Sheet1;
 
-        if (
-          result?.Status === "Success" &&
-          result?.PostOffice &&
-          result.PostOffice.length > 0
-        ) {
-          const postOffice = result.PostOffice[0];
+        const matched = allData.find(
+          (item) => String(item.Pincode) === pin
+        );
+
+        if (matched) {
+          const district = matched.District
+            .toLowerCase()
+            .replace(/\b\w/g, (c) => c.toUpperCase());
+
+          const state = matched.State
+            .toLowerCase()
+            .replace(/\b\w/g, (c) => c.toUpperCase());
 
           setForm((prev) => ({
             ...prev,
-            pincode: pin,
-            city: postOffice.District || "",
-            state: postOffice.State || "",
+            city: district,
+            state: state,
           }));
         } else {
           alert("Invalid Pincode ❌");
+
           setForm((prev) => ({
             ...prev,
             city: "",

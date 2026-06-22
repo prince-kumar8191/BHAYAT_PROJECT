@@ -514,6 +514,8 @@ const loadFaceModel = async () => {
     try {
       const studentId = localStorage.getItem("studentId");
       const examCode = localStorage.getItem("examCode");
+      const name = localStorage.getItem("studentName");
+      
 
       // ✅ correctAnswers banana
       const correctAnswers = {};
@@ -524,6 +526,8 @@ const loadFaceModel = async () => {
       console.log("CORRECT ANSWERS 👉", correctAnswers);
       await axios.post(`${import.meta.env.VITE_API_URL}/submit-exam`, {
         studentId,
+        
+        name,
         examCode,
         answers,
         correctAnswers   // 🔥 ADD THIS

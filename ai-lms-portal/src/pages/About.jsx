@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Gallery1 from "../image/Gallery1.jpeg";
 import Gallery2 from "../image/Gallery2.jpeg";
@@ -12,6 +12,14 @@ import logo from "../assets/logo.png";
 
 function Bhayat() {
   const navigate = useNavigate();
+
+  useEffect(() => {
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "instant",
+  });
+}, []);
 
   const [showAwards, setShowAwards] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);

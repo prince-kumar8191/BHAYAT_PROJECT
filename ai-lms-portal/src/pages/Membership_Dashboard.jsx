@@ -69,7 +69,7 @@ export default function MembershipDashboard() {
             className="block p-3 rounded-2xl"
             style={navItem}
           >
-            Refer
+            🤝 Refer & Earn
           </a>
 
           <a 

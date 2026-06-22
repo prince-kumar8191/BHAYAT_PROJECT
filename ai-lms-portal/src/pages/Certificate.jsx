@@ -17,7 +17,10 @@ export default function Certificate() {
     const certificateRef = useRef();
 
     const [result, setResult] = useState(null);
-    
+    const [selectedSubject, setSelectedSubject] = useState("");
+
+
+
 
     useEffect(() => {
         console.log("ID:", id);
@@ -27,75 +30,116 @@ export default function Certificate() {
             return;
         }
 
-        // 🔥 Student API
-        axios.get(`${import.meta.env.VITE_API_URL}/student/${id}`)
+        // Student Data Load
+        axios.get(`${import.meta.env.VITE_API_URL}/registration/${id}`)
             .then(res => {
-                console.log("STUDENT:", res.data);
+                console.log("Student:", res.data);
                 setStudent(res.data);
             })
-            .catch(err => console.error("Student ERROR:", err));
-
-        // 🔥 Result API (RANK YAHI SE AAYEGI)
-        axios.get(`${import.meta.env.VITE_API_URL}/get-result/${id}`)
-            .then(res => {
-                console.log("RESULT:", res.data);
-                setResult(res.data);
-            })
-            .catch(err => console.error("Result ERROR:", err));
+            .catch(err => console.error(err));
 
     }, [id]);
 
+
+    // Subject select hone ke baad Result Load
+    useEffect(() => {
+
+        if (!selectedSubject) return;
+
+        axios.get(
+            `${import.meta.env.VITE_API_URL}/get-results/${id}/${selectedSubject}`
+        )
+            .then(res => {
+                console.log("Result:", res.data);
+                setResult(res.data);
+            })
+            .catch(err => console.error(err));
+
+    }, [selectedSubject, id]);
+
+
     // 🔥 PDF DOWNLOAD
-   const downloadPDF = async () => {
-    try {
-        const element = certificateRef.current;
+    const downloadPDF = async () => {
+        try {
+            const element = certificateRef.current;
 
-        if (!element) {
-            alert("Certificate not ready");
-            return;
+            if (!element) {
+                alert("Certificate not ready");
+                return;
+            }
+
+            // 🔥 wait for render
+            await new Promise(resolve => setTimeout(resolve, 500));
+
+            const canvas = await html2canvas(element, {
+                scale: 3, // 🔥 better quality
+                useCORS: true,
+                allowTaint: true,
+                logging: true
+            });
+
+            const imgData = canvas.toDataURL("image/png");
+
+            if (!imgData) {
+                alert("Image generate nahi hui");
+                return;
+            }
+
+            const pdf = new jsPDF("landscape", "mm", "a4");
+
+            const pageWidth = 297;
+            const pageHeight = 210;
+
+            pdf.addImage(imgData, "PNG", 0, 0, pageWidth, pageHeight);
+
+            pdf.save(`Certificate_${id}.pdf`);
+
+            console.log("✅ PDF Downloaded");
+
+        } catch (error) {
+            console.error("❌ PDF Error:", error);
+            alert("PDF generate nahi ho raha");
         }
-
-        // 🔥 wait for render
-        await new Promise(resolve => setTimeout(resolve, 500));
-
-        const canvas = await html2canvas(element, {
-            scale: 3, // 🔥 better quality
-            useCORS: true,
-            allowTaint: true,
-            logging: true
-        });
-
-        const imgData = canvas.toDataURL("image/png");
-
-        if (!imgData) {
-            alert("Image generate nahi hui");
-            return;
-        }
-
-        const pdf = new jsPDF("landscape", "mm", "a4");
-
-        const pageWidth = 297;
-        const pageHeight = 210;
-
-        pdf.addImage(imgData, "PNG", 0, 0, pageWidth, pageHeight);
-
-        pdf.save(`Certificate_${id}.pdf`);
-
-        console.log("✅ PDF Downloaded");
-
-    } catch (error) {
-        console.error("❌ PDF Error:", error);
-        alert("PDF generate nahi ho raha");
-    }
-};
+    };
 
     if (!student) {
         return <p className="text-center mt-10">Loading...</p>;
     }
 
     // ✅ 🔥 SUBJECT FIX (ONLY ADDITION)
-    const subject = student?.subject || student?.Subject;
 
+    if (student && !selectedSubject) {
+        const subjects =
+            student.subjects ||
+            student.subject ||
+            [];
+
+        const subjectList = Array.isArray(subjects)
+            ? subjects
+            : [subjects];
+
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-gray-100">
+                <div className="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+                    <h2 className="text-2xl font-bold text-center mb-6">
+                        Select Subject
+                    </h2>
+
+                    <div className="space-y-3">
+                        {subjectList.map((sub, index) => (
+                            <button
+                                key={index}
+                                onClick={() => setSelectedSubject(sub)}
+                                className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700"
+                            >
+                                {sub}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        );
+    }
     return (
         <div className="min-h-screen bg-gray-200 flex flex-col items-center justify-center p-2 sm:p-4">
 
@@ -136,29 +180,26 @@ export default function Certificate() {
                         <p className="mb-4">
                             This is to certify that{" "}
                             <span className="border-b-2 border-black px-3 mx-1 font-semibold inline-block">
-                                {student.name}
+                                {student.student_name}
                             </span>
                         </p>
 
                         <p className="mb-4">
                             a student of Class{" "}
                             <span className="border-b-2 border-black px-3 mx-1 inline-block">
-                                {student.student_class}
+                                {student.class}
                             </span>
                             , Subject.{" "}
                             <span className="border-b-2 border-black px-3 mx-1 inline-block">
-                                {subject || "-"}
+                                {selectedSubject}
                             </span>
-                            , Section{" "}
-                            <span className="border-b-2 border-black px-3 mx-1 inline-block">
-                                {student.section}
-                            </span>
+
                         </p>
 
                         <p className="mb-4">
                             School Name{" "}
                             <span className="border-b-2 border-black px-3 mx-1 inline-block">
-                                {student.school}
+                                {student.school_name}
                             </span>
                         </p>
 

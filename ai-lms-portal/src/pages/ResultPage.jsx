@@ -6,26 +6,99 @@ export default function ResultPage() {
 
     const [result, setResult] = useState(null);
     const { id } = useParams();
-    useEffect(() => {
-        const studentId = localStorage.getItem("studentId");
+    const [student, setStudent] = useState(null);
+    const [selectedSubject, setSelectedSubject] = useState("");
 
-        axios.get(`${import.meta.env.VITE_API_URL}/get-result/${id}`)
+
+    useEffect(() => {
+
+        if (!selectedSubject) return;
+
+        axios.get(
+            `${import.meta.env.VITE_API_URL}/get-result/${id}?subject=${selectedSubject}`
+        )
             .then(res => {
-                console.log("RESULT 👉", res.data);
                 setResult(res.data);
             })
             .catch(err => console.log(err));
-    }, []);
 
-    if (!result) {
-        return <h2 className="text-center mt-10">Loading...</h2>;
+    }, [selectedSubject, id]);
+
+    useEffect(() => {
+        axios.get(`${import.meta.env.VITE_API_URL}/registration/${id}`)
+            .then(res => {
+                setStudent(res.data);
+            })
+            .catch(err => console.log(err));
+    }, [id]);
+
+    if (!student) {
+        return (
+            <h2 className="text-center mt-10">
+                Loading...
+            </h2>
+        );
     }
 
-    if (result.error) {
-        return <h2 className="text-center mt-10 text-red-500">{result.error}</h2>;
+    if (result && result.error) {
+        return (
+            <h2 className="text-center mt-10 text-red-500">
+                {result.error}
+            </h2>
+        );
     }
 
-    const percentage = ((result.score / result.total) * 100).toFixed(2);
+    const percentage = result
+        ? ((result.score / result.total) * 100).toFixed(2)
+        : 0;
+
+    if (student && !selectedSubject) {
+
+        const subjects =
+            student.subjects ||
+            student.subject ||
+            [];
+
+        const subjectList = Array.isArray(subjects)
+            ? subjects
+            : [subjects];
+
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-gray-100">
+
+                <div className="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+
+                    <h2 className="text-2xl font-bold text-center mb-6">
+                        Select Subject
+                    </h2>
+
+                    <div className="space-y-3">
+
+                        {subjectList.map((sub, index) => (
+                            <button
+                                key={index}
+                                onClick={() => setSelectedSubject(sub)}
+                                className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700"
+                            >
+                                {sub}
+                            </button>
+                        ))}
+
+                    </div>
+
+                </div>
+
+            </div>
+        );
+    }
+
+    if (selectedSubject && !result) {
+        return (
+            <h2 className="text-center mt-10">
+                Loading Result...
+            </h2>
+        );
+    }
 
 
     return (

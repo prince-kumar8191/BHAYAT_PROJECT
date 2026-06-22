@@ -103,6 +103,14 @@ function CoordinatorLogin() {
                 required
               />
             </div>
+            <p className="text-center mt-4">
+              <a
+                href="/forgot-password"
+                className="text-blue-600 hover:underline"
+              >
+                Forgot Password?
+              </a>
+            </p>
           </div>
 
           <button

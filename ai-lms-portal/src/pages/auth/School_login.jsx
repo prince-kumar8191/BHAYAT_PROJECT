@@ -24,34 +24,34 @@ function SchoolLogin() {
 
 
 
-const handleSubmit = async (e) => {
-  e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-  try {
-    const res = await axios.post(`${import.meta.env.VITE_API_URL}/school-login`, form);
+    try {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/school-login`, form);
 
-    alert(res.data.message); // 🔹 Ye backend se message show karega
+      alert(res.data.message); // 🔹 Ye backend se message show karega
 
-    // 🔹 Full school object localStorage me save karo (yehi line add karni hai)
-    localStorage.setItem("school", JSON.stringify(res.data.data));
-    localStorage.setItem("school_email", res.data.data.email);
-localStorage.setItem("school_code", res.data.data.school_code);
-   localStorage.setItem("isLoggedIn", "true");
-localStorage.setItem("role", "school");
-    // 🔹 Dashboard open
-    // navigate("/School_Dashboard");
-    navigate("/School_Dashboard", { state: res.data.data });
+      // 🔹 Full school object localStorage me save karo (yehi line add karni hai)
+      localStorage.setItem("school", JSON.stringify(res.data.data));
+      localStorage.setItem("school_email", res.data.data.email);
+      localStorage.setItem("school_code", res.data.data.school_code);
+      localStorage.setItem("isLoggedIn", "true");
+      localStorage.setItem("role", "school");
+      // 🔹 Dashboard open
+      // navigate("/School_Dashboard");
+      navigate("/School_Dashboard", { state: res.data.data });
 
-  } catch (error) {
-    if (error.response && error.response.data.message) {
-      alert(error.response.data.message);
-    } else if (error.response && error.response.data.error) {
-      alert("Server Error: " + error.response.data.error);
-    } else {
-      alert("Server Error");
+    } catch (error) {
+      if (error.response && error.response.data.message) {
+        alert(error.response.data.message);
+      } else if (error.response && error.response.data.error) {
+        alert("Server Error: " + error.response.data.error);
+      } else {
+        alert("Server Error");
+      }
     }
-  }
-};
+  };
 
 
 
@@ -97,6 +97,14 @@ localStorage.setItem("role", "school");
                 className="bg-transparent outline-none w-full py-3 text-white"
               />
             </div>
+            <p className="text-center mt-4">
+              <a
+                href="/forgot-password"
+                className="text-blue-600 hover:underline"
+              >
+                Forgot Password?
+              </a>
+            </p>
           </div>
 
           <button

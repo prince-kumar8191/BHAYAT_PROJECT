@@ -37,6 +37,7 @@ function VolunteerLogin() {
       );
 
       if (response.status === 200) {
+        
 
         alert(response.data.message);
 
@@ -45,6 +46,9 @@ function VolunteerLogin() {
         localStorage.setItem("isLoggedIn", "true");
         localStorage.setItem("role", "volunteer");
         localStorage.setItem("volunteerLogin", "true");
+        localStorage.setItem(
+        "referralCode",
+        response.data.referralCode);
 
         // optional: pura volunteer data bhi save kar sakta hai
         localStorage.setItem(
@@ -121,6 +125,14 @@ function VolunteerLogin() {
                 required
               />
             </div>
+            <p className="text-center mt-4">
+              <a
+                href="/forgot-password"
+                className="text-blue-600 hover:underline"
+              >
+                Forgot Password?
+              </a>
+            </p>
           </div>
 
           <button

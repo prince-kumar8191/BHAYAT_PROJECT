@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Link } from "react-router-dom";
 
 export default function VolunteerSignup() {
   const navigate = useNavigate();
@@ -110,7 +109,7 @@ export default function VolunteerSignup() {
 
   // 🔥 Pincode change + city/state auto fetch
   const handlePincodeChange = async (e) => {
-    const pin = e.target.value.replace(/\D/g, ""); // only digits
+    const pin = e.target.value.replace(/\D/g, "");
 
     setForm((prev) => ({
       ...prev,
@@ -121,26 +120,30 @@ export default function VolunteerSignup() {
       try {
         setLoadingPincode(true);
 
-        const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
-        const data = await res.json();
+        const res = await fetch("/data.json");
+        const json = await res.json();
 
-        const result = data?.[0];
+        const allData = json.Sheet1;
 
-        if (
-          result?.Status === "Success" &&
-          result?.PostOffice &&
-          result.PostOffice.length > 0
-        ) {
-          const postOffice = result.PostOffice[0];
+        const matched = allData.find(
+          (item) => String(item.Pincode) === pin
+        );
+
+        if (matched) {
+          const district = matched.District
+            ?.toLowerCase()
+            .replace(/\b\w/g, (c) => c.toUpperCase());
+
+          const state = matched.State
+            ?.toLowerCase()
+            .replace(/\b\w/g, (c) => c.toUpperCase());
 
           setForm((prev) => ({
             ...prev,
-            pincode: pin,
-            city: postOffice.District || "",
-            state: postOffice.State || "",
+            city: district || "",
+            state: state || "",
           }));
         } else {
-          alert("Invalid Pincode ❌");
           setForm((prev) => ({
             ...prev,
             city: "",
@@ -149,7 +152,6 @@ export default function VolunteerSignup() {
         }
       } catch (error) {
         console.error("Pincode fetch error:", error);
-        alert("Pincode fetch failed ❌");
       } finally {
         setLoadingPincode(false);
       }
@@ -345,11 +347,11 @@ export default function VolunteerSignup() {
               <option value="" className="text-black">Select Qualification</option>
               <option value="10th" className="text-black">10th</option>
               <option value="12th" className="text-black">12th</option>
-              <option value="Post Graduate" className="text-black">Diploma</option>
+              <option value="Diploma" className="text-black">Diploma</option>
               <option value="Graduate" className="text-black">Graduate</option>
               <option value="Post Graduate" className="text-black">Post Graduate</option>
-              <option value="Post Graduate" className="text-black">Master Degree</option>
-              <option value="Post Graduate" className="text-black">PHD</option>
+              <option value="Master Graduate" className="text-black">Master Degree</option>
+              <option value="PHD" className="text-black">PHD</option>
             </select>
           </div>
 
@@ -384,7 +386,7 @@ export default function VolunteerSignup() {
             >
               <option value="" className="text-black">Select Availability</option>
               <option value="Weekdays" className="text-black">Weekdays</option>
-              <option value="Weekends" className="text-black">Weekends</option>
+
               <option value="Full Time" className="text-black">Full Time</option>
             </select>
           </div>

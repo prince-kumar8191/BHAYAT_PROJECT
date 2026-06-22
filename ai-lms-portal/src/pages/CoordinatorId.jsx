@@ -30,33 +30,33 @@ function CoordinatorID() {
     //     pdf.addImage(imgData, "PNG", 20, 20, 170, 100);
     //     pdf.save("Volunteer_ID.pdf");
     // };
-const downloadID = async () => {
-    try {
-        if (!cardRef.current) return;
+    const downloadID = async () => {
+        try {
+            if (!cardRef.current) return;
 
-        const dataUrl = await toPng(cardRef.current, {
-            cacheBust: true,
-            pixelRatio: 3,
-        });
+            const dataUrl = await toPng(cardRef.current, {
+                cacheBust: true,
+                pixelRatio: 3,
+            });
 
-        const pdf = new jsPDF("p", "mm", "a4");
+            const pdf = new jsPDF("p", "mm", "a4");
 
-        const img = new Image();
-        img.src = dataUrl;
+            const img = new Image();
+            img.src = dataUrl;
 
-        img.onload = () => {
-            const pdfWidth = 190;
-            const pdfHeight = (img.height * pdfWidth) / img.width;
+            img.onload = () => {
+                const pdfWidth = 190;
+                const pdfHeight = (img.height * pdfWidth) / img.width;
 
-            pdf.addImage(dataUrl, "PNG", 10, 10, pdfWidth, pdfHeight);
-            pdf.save("Coordinator_ID.pdf");
-        };
+                pdf.addImage(dataUrl, "PNG", 10, 10, pdfWidth, pdfHeight);
+                pdf.save("Coordinator_ID.pdf");
+            };
 
-    } catch (error) {
-        console.error("Download error:", error);
-        alert("Ab ye bhi fail hua to bata 😄");
-    }
-};
+        } catch (error) {
+            console.error("Download error:", error);
+            alert("fail");
+        }
+    };
 
     const joinDate = profile.joinDate ? new Date(profile.joinDate) : new Date();
     const expiryDate = new Date(joinDate);
@@ -70,14 +70,14 @@ const downloadID = async () => {
                 className="flex gap-6 p-6 bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl shadow-2xl transform transition duration-500 hover:scale-105"
             > */}
             <div
-    ref={cardRef}
-    style={{
-        display: "flex",
-        gap: "20px",
-        padding: "20px",
-        background: "linear-gradient(to right, #dbeafe, #bfdbfe)"
-    }}
->
+                ref={cardRef}
+                style={{
+                    display: "flex",
+                    gap: "20px",
+                    padding: "20px",
+                    background: "linear-gradient(to right, #dbeafe, #bfdbfe)"
+                }}
+            >
 
                 {/* FRONT CARD */}
                 <div className="w-64 bg-white rounded-2xl shadow-lg p-5 text-center relative overflow-hidden">
@@ -137,7 +137,7 @@ const downloadID = async () => {
                         <p className="italic text-black-500">support@bhayat.org</p>
                     </div>
                     <div className="mt-10 text-xs text-gray-600">
-                        <p>• This card is property of Bhayat Foundation</p>
+                        <p>• This card is property of Bhayat NGO</p>
                         <p>• If found please return to organisation
                             D-322/8 Phase IV Aya Nagar Ext New Delhi 110057
                         </p>

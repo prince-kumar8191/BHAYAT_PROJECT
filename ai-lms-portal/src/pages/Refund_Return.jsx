@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FaChevronDown } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import logo from "../assets/logo.png"; // <-- apne logo ka correct path yaha lagana
@@ -9,7 +9,13 @@ function RefundReturnsPolicy() {
   const [showAwards, setShowAwards] = useState(false);
 
   const navigate = useNavigate();
-
+  useEffect(() => {
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: "instant",
+        });
+      }, []);
   // 🔥 USER DATA
   const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
   const role = localStorage.getItem("role");

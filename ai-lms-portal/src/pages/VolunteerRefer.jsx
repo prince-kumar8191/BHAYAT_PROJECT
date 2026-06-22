@@ -33,11 +33,15 @@ export default function VolunteerRefer() {
       .catch((err) => console.log(err));
   }, [email]);
 
-  const referralLink = `https://yourwebsite.com/register?ref=${referralCode}`;
+  const referralLink = `https://olympiadbhayat.org/signup/student_signup?ref=${referralCode}`;
+  
 
-  const message = `Join this Olympiad platform and start learning 🚀
+  const message = `Join this Olympiad platform and start learning 🚀.
+  First create your account using the link below
+After signup, complete your registration
 
 Register here:
+
 ${referralLink}
 
 Use my referral code: ${referralCode}`;

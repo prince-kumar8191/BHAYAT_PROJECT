@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import { FaSignOutAlt } from "react-icons/fa";
 
 export default function OlympiadAdminDashboard() {
 
@@ -53,6 +54,7 @@ export default function OlympiadAdminDashboard() {
     fetchCoordinators();
     fetchSchools();
     fetchStudents();
+
   }, []);
 
   const approveCoordinator = async (id) => {
@@ -145,7 +147,7 @@ export default function OlympiadAdminDashboard() {
               Membership
             </Link>
 
-            
+
             <Link to="/contact_us_details_in_admin" className="block p-3 rounded-xl hover:bg-white/20 hover:scale-105 transition">
               Contact Us Details
             </Link>
@@ -158,18 +160,24 @@ export default function OlympiadAdminDashboard() {
               Students
             </a>
 
-           
-           <Link
+
+            <Link
               to="/Admin_apporve_stu_payment"
-              className="block p-3 rounded-2xl transition-all duration-300 hover:translate-x-1"
+              className="block p-3 rounded-xl hover:bg-white/20 hover:scale-105 transition cursor-pointer"
             >
-              🏫 School Payment status
+              School Payment status
             </Link>
 
-          
-            <a className="block p-3 rounded-xl hover:bg-red-500 hover:scale-105 transition cursor-pointer">
-              Logout
-            </a>
+
+            <button
+              onClick={() => {
+                localStorage.clear();
+                window.location.href = "/";
+              }}
+              className="flex items-center gap-3 w-full text-left p-3 rounded-xl bg-red-500/20 hover:bg-red-500/40"
+            >
+              <FaSignOutAlt className="text-red-400 text-lg" /> Logout
+            </button>
 
           </nav>
         </div>
@@ -188,7 +196,7 @@ export default function OlympiadAdminDashboard() {
               className="bg-white/20 border border-white/30 px-4 py-2 rounded-xl w-72 outline-none focus:ring-2 focus:ring-cyan-400 transition"
             />
 
-           
+
 
           </div>
 
@@ -265,7 +273,7 @@ export default function OlympiadAdminDashboard() {
                 <p className="opacity-70">Exam Result Control</p>
               </button>
 
-               <button onClick={() => navigate("/Add_exam_details")}
+              <button onClick={() => navigate("/Add_exam_details")}
                 className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 shadow hover:scale-110 transition text-center border border-white/20">
                 <h3 className="text-xl font-bold text-cyan-300 mb-2">Exam Details</h3>
                 <p className="opacity-70">Add Exam Details </p>
@@ -289,11 +297,17 @@ export default function OlympiadAdminDashboard() {
                 <p className="opacity-70">Show OMR</p>
               </button>
 
+              <button onClick={() => navigate("/CreditPoints")}
+                className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 shadow hover:scale-110 transition text-center border border-white/20">
+                <h3 className="text-xl font-bold text-pink-300 mb-2">Credit Points</h3>
+                <p className="opacity-70">Show CreditPoints </p>
+              </button>
+
             </div>
 
-           
 
-          
+
+
 
           </div>
 

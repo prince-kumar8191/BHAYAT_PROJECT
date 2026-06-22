@@ -1,13 +1,20 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FaChevronDown } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-import logo from "../assets/logo.png"; // <-- apne logo ka correct path yaha lagana
+import logo from "../assets/logo.png";
 
 function TermsConditions() {
   const [active, setActive] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [showAwards, setShowAwards] = useState(false);
   const navigate = useNavigate();
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  }, []);
 
   // 🔥 USER DATA
   const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
@@ -209,14 +216,14 @@ function TermsConditions() {
                   </button>
                 </div>
               )}
-              
+
             </div>
-             <a
-                onClick={() => navigate("/Criteria")}
-                className="hover:text-indigo-600 cursor-pointer"
-              >
-                Criteria
-              </a>
+            <a
+              onClick={() => navigate("/Criteria")}
+              className="hover:text-indigo-600 cursor-pointer"
+            >
+              Criteria
+            </a>
 
             <a onClick={goToOlympiads} className="hover:text-indigo-600 cursor-pointer">
               Olympiads
@@ -329,11 +336,11 @@ function TermsConditions() {
                   </button>
                 </div>
               )}
-             
+
             </div>
-             <a onClick={() => navigate("/Criteria")}>
-                Criteria
-              </a>
+            <a onClick={() => navigate("/Criteria")}>
+              Criteria
+            </a>
             {isLoggedIn ? (
               <>
                 <span>👤 {user.name || role}</span>

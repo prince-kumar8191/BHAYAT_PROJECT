@@ -1,5 +1,7 @@
 import React, { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
+
 
 export default function ExamLogin() {
 
@@ -31,6 +33,8 @@ export default function ExamLogin() {
 
   // ================= START EXAM =================
 
+
+
   const startExam = async () => {
 
     if (!studentId || !name || !examCode) {
@@ -49,39 +53,90 @@ export default function ExamLogin() {
 
       const formattedExamCode = examCode.trim().toUpperCase();
 
-      // 🔥 BACKEND CHECK (POST)
-      const res = await fetch(`${import.meta.env.VITE_API_URL}/check-exam`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          studentId: studentId,
-          examCode: formattedExamCode
-        })
-      });
+      // =====================
+      // 1. CHECK ALREADY GIVEN
+      // =====================
 
-      const data = await res.json();
+      const checkRes = await fetch(
+        `${import.meta.env.VITE_API_URL}/check-exam`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            studentId,
+            examCode: formattedExamCode
+          })
+        }
+      );
 
-      if (data.alreadyGiven) {
-        setError("❌ You already gave this exam");
+      const checkData = await checkRes.json();
+
+      if (checkData.alreadyGiven) {
+        Swal.fire({
+          icon: "warning",
+          title: "Exam Already Given",
+          text: "You already gave this exam"
+        });
         return;
       }
 
-      // ✅ SAVE DATA
+      // =====================
+      // 2. CHECK EXAM TIME
+      // =====================
+
+      const examRes = await fetch(
+        `${import.meta.env.VITE_API_URL}/start-exams`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            examCode: formattedExamCode
+          })
+        }
+      );
+
+      const examData = await examRes.json();
+
+      if (!examData.success) {
+        Swal.fire({
+          icon: "warning",
+          title: "Exam Not Available",
+          text: examData.message
+        });
+        return;
+      }
+
+      // =====================
+      // 3. ALLOW EXAM
+      // =====================
+
       localStorage.setItem("studentId", studentId);
       localStorage.setItem("studentName", name);
       localStorage.setItem("examCode", formattedExamCode);
 
-      console.log("Saved ExamCode 👉", formattedExamCode);
-
-      nav("/ExamPage");
+      Swal.fire({
+        icon: "success",
+        title: "Exam Started",
+        text: "Good Luck!"
+      }).then(() => {
+        nav("/ExamPage");
+      });
 
     } catch (err) {
       console.error(err);
-      setError("Server error, try again");
+
+      Swal.fire({
+        icon: "error",
+        title: "Server Error",
+        text: "Please try again later"
+      });
     }
   };
+
 
   return (
 

@@ -1,5 +1,5 @@
 
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Router } from "react-router-dom";
 import Home from "../pages/Home";
 import Login from "../pages/auth/login";
 import ChooseSignup from "../pages/choose_signup";
@@ -100,12 +100,12 @@ import SkillExamPage from "../pages/SkillExamPage";
 import Skill_Result from "../pages/Skill_Result";
 import AdminRank from "../pages/AdminRank";
 import View_student_detail from "../pages/View_student_detail";
-import Student_payment_status from "../pages/Student_payment_status";  
+import Student_payment_status from "../pages/Student_payment_status";
 import Admin_stu_payment from "../pages/Admin_stu_payment";
 import Admin_apporve_stu_payment from "../pages/Admin_apporve_stu_payment";
 import Student_paid_unpaid from "../pages/Student_paid_unpaid";
 import Add_exam_details from "../pages/Add_exam_details";
-import PYQS_Download_Pages from "../pages/PYQS_Download_Pages"; 
+import PYQS_Download_Pages from "../pages/PYQS_Download_Pages";
 import Vol_student from "../pages/Vol_student";
 import Admit_Control from "../pages/Admit_Control";
 import Membership_Signup from "../pages/Membership_Signup";
@@ -120,8 +120,29 @@ import Vol_Task from "../pages/Vol_task";
 import OMR from "../pages/OMR";
 import AdminOMRPage from "../pages/Admin_omr";
 import Membership_Management from "../pages/Membership_Management";
-import Contact_us_details_in_admin from "../pages/contact_us_details_in_admin"
-import View_exam from "../pages/view_exam"
+import Contact_us_details_in_admin from "../pages/contact_us_details_in_admin";
+import View_exam from "../pages/view_exam";
+import SchoolResult from "../pages/SchoolResult";
+import ForgotPassword from "../pages/auth/Foget_Password";
+import ResetPassword from "../pages/auth/Reset_Password";
+import CreditPointsPage from "../pages/CreditPointsPage";
+import Cor_signupStudents from "../pages/Cor_SignStudents";
+import AddExam from "../pages/Add_SkillExam";
+import Add_Skill_details from "../pages/Skill_Details_stu";
+import View_skill from "../pages/viewskillpages";
+import Volunteer_paid_stu from "../pages/Volunteer_ref_paid";
+import Class11_maths from "../Syllabus/class11_maths";
+import Class12_PCM from "../Syllabus/class12_physics";
+import Class12_maths from "../Syllabus/class12_maths";
+import Class12_chemistry from "../Syllabus/class12_chemistry";
+import Class12_biology from "../Syllabus/class12_biology";
+import Class11_biology from "../Syllabus/class11_biology";
+import Class11_chemistry from "../Syllabus/class11_chemistry";
+import Class11_physics from "../Syllabus/class11_physics";
+
+
+
+
 
 export default function AppRoutes() {
   return (
@@ -216,7 +237,7 @@ export default function AppRoutes() {
       <Route path="/olympiad/:slug" element={<OlympiadDetailPage />} />
       <Route path="/Admin_results" element={<Admin_results />} />
       <Route path="/Admin_students" element={<Admin_students />} />
-      <Route path="/Certificate/:id" element={<Certificate />} />
+      <Route path="/certificate/:id/:subject" element={<Certificate />} />
       <Route path="/Admin_coordinators" element={<Admin_coordinators />} />
       <Route path="/Admin_volunteers" element={<Admin_volunteers />} />
       <Route path="/Admin_schools" element={<Admin_schools />} />
@@ -226,7 +247,7 @@ export default function AppRoutes() {
       <Route path="/Skill_Result/:id" element={<Skill_Result />} />
       <Route path="/AdminRank" element={<AdminRank />} />
       <Route path="/View_student_detail" element={<View_student_detail />} />
-     <Route path="/Student_payment_status" element={<Student_payment_status />} />
+      <Route path="/Student_payment_status" element={<Student_payment_status />} />
       <Route path="/Admin_stu_payment" element={<Admin_stu_payment />} />
       <Route path="/Admin_apporve_stu_payment" element={<Admin_apporve_stu_payment />} />
       <Route path="/Student_paid_unpaid" element={<Student_paid_unpaid />} />
@@ -236,18 +257,36 @@ export default function AppRoutes() {
       <Route path="/Admit_Control" element={<Admit_Control />} />
       <Route path="/Membership_Signup" element={<Membership_Signup />} />
       <Route path="/Membership_profile" element={<Membership_profile />} />
-      <Route path="/Membership_Refer" element={<Membership_Refer />} /> 
+      <Route path="/Membership_Refer" element={<Membership_Refer />} />
       <Route path="/Membership_Dashboard" element={<Membership_Dashboard />} />
       <Route path="/Membership_Login" element={<Membership_Login />} />
       <Route path="/Membership_Id" element={<Membership_Id />} />
       <Route path="/Membership_Editprofile" element={<Membership_Editprofile />} />
-    <Route path="/Cor_Task" element={<Cor_Task />} />
-    <Route path="/Vol_Task" element={<Vol_Task />} />
-    <Route path="/Membership_Management" element={<Membership_Management />} />
-    <Route path="/Omr_View/:studentId" element={<OMR/>} />
-    <Route path ="/Admin_omr" element={<AdminOMRPage/>}/>
-    <Route path ="/contact_us_details_in_admin" element={<Contact_us_details_in_admin/>}/>
-    <Route path ="/view_exam" element={<View_exam/>}/>
+      <Route path="/Cor_Task" element={<Cor_Task />} />
+      <Route path="/Vol_Task" element={<Vol_Task />} />
+      <Route path="/Membership_Management" element={<Membership_Management />} />
+      <Route path="/Omr_View/:studentId" element={<OMR />} />
+      <Route path="/Admin_omr" element={<AdminOMRPage />} />
+      <Route path="/contact_us_details_in_admin" element={<Contact_us_details_in_admin />} />
+      <Route path="/view_exam" element={<View_exam />} />
+      <Route path="/SchoolResult" element={<SchoolResult />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password/:token" element={<ResetPassword />} />
+      <Route path="/CreditPoints" element={<CreditPointsPage />} />
+      <Route path="/Cor_signupstu" element={<Cor_signupStudents />} />
+      <Route path="/Add_SkillExam" element={<AddExam />} />
+      <Route path="/Skill_Stu_Show" element={<Add_Skill_details />} />
+      <Route path="/View_skill" element={<View_skill />} />
+      <Route path="/volunteer_ref_paid" element={<Volunteer_paid_stu />} />
+      <Route path="/class11_maths" element={<Class11_maths />} />
+      <Route path="/class12_pcm" element={<Class12_PCM />} />
+      <Route path="/class12_maths" element={<Class12_maths />} />
+      <Route path="/class12_chemistry" element={<Class12_chemistry />} />
+      <Route path="/class12_biology" element={<Class12_biology />} />
+      <Route path="/class11_biology" element={<Class11_biology />} />
+      <Route path="/class11_chemistry" element={<Class11_chemistry />} />
+      <Route path="/class11_physics" element={<Class11_physics />} />
+
 
     </Routes>
   );

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaBookReader, FaBrain, FaLanguage, FaTrophy, FaLaptopCode, FaChartLine } from "react-icons/fa";
 import logo from "../../assets/logo.png";
@@ -8,6 +8,15 @@ export default function EnglishOlympiad() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
+
+  
+    useEffect(() => {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant",
+      });
+    }, []);
   const goToScholarship = () => navigate("/scholarship");
   const [showAwards, setShowAwards] = useState(false);
   const isLoggedIn = localStorage.getItem("isLoggedIn");
@@ -276,7 +285,7 @@ export default function EnglishOlympiad() {
               understanding of the English language.
             </p>
 
-            <Link to="/english_test">
+            <Link to="/signup/student_signup">
               <button className="bg-indigo-600 text-white px-8 py-3 rounded-full text-lg hover:scale-105 transition">
                 Start Mock Test
               </button>
@@ -382,7 +391,7 @@ export default function EnglishOlympiad() {
 
         <div className="text-center mt-12">
 
-          <Link to="/english_test">
+          <Link to="/signup/student_signup">
             <button className="bg-indigo-600 text-white px-10 py-3 text-lg rounded-full hover:scale-105 transition">
               Start English Mock Test
             </button>

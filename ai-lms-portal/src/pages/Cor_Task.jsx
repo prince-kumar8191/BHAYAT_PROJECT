@@ -15,7 +15,7 @@ function Cor_Task() {
     }
 
     axios
-      .get(`${import.meta.env.VITE_API_URL}0/coordinator/profile/${email}`)
+      .get(`${import.meta.env.VITE_API_URL}/coordinator/profile/${email}`)
       .then((res) => {
         console.log("Full API:", res.data);
 

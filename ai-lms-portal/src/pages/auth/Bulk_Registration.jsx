@@ -1,5 +1,3 @@
-
-
 import axios from "axios";
 import { useEffect, useState } from "react";
 
@@ -11,7 +9,7 @@ export default function BulkRegistration() {
     {
       student_name: "",
       class: "",
-      subject: "",
+      subject: [],
       roll_no: "",
       email: "",
       student_phone: "",
@@ -59,7 +57,7 @@ export default function BulkRegistration() {
       {
         student_name: "",
         class: "",
-        subject: "",
+        subject: [],
         roll_no: "",
         email: "",
         student_phone: "",
@@ -74,11 +72,32 @@ export default function BulkRegistration() {
     ]);
   };
 
+ 
+
+
+
   const handleChange = (index, e) => {
     const updated = [...students];
+
     updated[index][e.target.name] = e.target.value;
+
+    // if (e.target.name === "class") {
+    //   updated[index].subject = [];
+    // }
+
+
+    if (e.target.name === "class") {
+  if (["6", "7", "8", "9", "10"].includes(e.target.value)) {
+    updated[index].subject = [];
+  } else {
+    updated[index].subject = "";
+  }
+}
+
     setStudents(updated);
   };
+
+
 
   const handleSubmit = async () => {
     try {
@@ -90,6 +109,13 @@ export default function BulkRegistration() {
         alert("Fill Name, Email, Class ❌");
         return;
       }
+
+      const formattedStudents = validStudents.map((s) => ({
+        ...s,
+        subject: Array.isArray(s.subject)
+          ? s.subject.join(", ")
+          : s.subject,
+      }));
 
       const res = await axios.post(`${BASE_URL}/bulk-register`, {
         students: validStudents,
@@ -108,7 +134,9 @@ export default function BulkRegistration() {
 
     } catch (err) {
       console.log(err.response?.data);
-      alert("Error ❌");
+      alert(
+        err.response?.data?.message || "Error ❌"
+      );
     }
   };
 
@@ -163,21 +191,101 @@ export default function BulkRegistration() {
               className="inputStyle"
             />
 
-            <input
+           
+
+
+            <select
               name="class"
-              placeholder="Class"
               value={s.class}
               onChange={(e) => handleChange(index, e)}
               className="inputStyle"
-            />
+            >
+              <option value="">Select Class</option>
 
-            <input
-              name="subject"
-              placeholder="Subject"
-              value={s.subject}
-              onChange={(e) => handleChange(index, e)}
-              className="inputStyle"
-            />
+              {[6, 7, 8, 9, 10, 11, 12].map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+
+
+
+           
+
+            {["6", "7", "8", "9", "10"].includes(String(s.class)) ? (
+              <div className="inputStyle">
+                <div className="flex gap-4 items-center">
+                  <label className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={s.subject.includes("Mathematics")}
+                      onChange={(e) => {
+                        const updated = [...students];
+
+                        if (e.target.checked) {
+                          updated[index].subject = [
+                            ...updated[index].subject,
+                            "Mathematics",
+                          ];
+                        } else {
+                          updated[index].subject =
+                            updated[index].subject.filter(
+                              (x) => x !== "Mathematics"
+                            );
+                        }
+
+                        setStudents(updated);
+                      }}
+                    />
+                    Mathematics
+                  </label>
+
+                  <label className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={s.subject.includes("Science")}
+                      onChange={(e) => {
+                        const updated = [...students];
+
+                        if (e.target.checked) {
+                          updated[index].subject = [
+                            ...updated[index].subject,
+                            "Science",
+                          ];
+                        } else {
+                          updated[index].subject =
+                            updated[index].subject.filter(
+                              (x) => x !== "Science"
+                            );
+                        }
+
+                        setStudents(updated);
+                      }}
+                    />
+                    Science
+                  </label>
+                </div>
+              </div>
+            ) : ["11", "12"].includes(String(s.class)) ? (
+              <select
+                value={s.subject}
+                onChange={(e) => {
+                  const updated = [...students];
+                  updated[index].subject = e.target.value;
+                  setStudents(updated);
+                }}
+                className="inputStyle"
+              >
+                <option value="">Select Stream</option>
+                <option value="PCM">PCM</option>
+                <option value="PCB">PCB</option>
+              </select>
+            ) : (
+              <div className="inputStyle">
+                First Select Class
+              </div>
+            )}
 
             <input
               name="roll_no"
@@ -233,7 +341,8 @@ export default function BulkRegistration() {
           border-radius: 10px;
           background: rgba(255, 255, 255, 0.1);
           border: 1px solid rgba(255, 255, 255, 0.2);
-          color: white;
+         color: black;
+          text-color:white;
           outline: none;
           transition: all 0.3s ease;
         }
